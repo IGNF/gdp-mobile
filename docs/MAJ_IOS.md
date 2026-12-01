@@ -214,6 +214,14 @@ open ios/App/App.xcodeproj
 
 Profil **Development** + certificat **Development** sur le portail si besoin de tester sur appareil physique. OAuth : schéma `fr.ign.canex` dans `ios/App/App/Info.plist`.
 
+### Icône App Store (1024×1024)
+
+Source : `resources/apple_app_store_icon_1024.png` (PNG opaque, 1024 px). Fichier embarqué dans Xcode :
+
+`ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png`
+
+Après modification de la source : `npm run sync-ios-icon` puis committer le PNG sous `ios/` (le workflow **iOS Deploy** utilise le dépôt tel quel).
+
 ---
 
 ## Dépannage rapide

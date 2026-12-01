@@ -4,6 +4,8 @@
 # Prérequis : macOS, Xcode, CocoaPods non requis (Capacitor 8 + SPM).
 #
 # ios/ est versionné. OAuth : schéma fr.ign.canex dans Info.plist.
+# Icône App Store : resources/apple_app_store_icon_1024.png → AppIcon.appiconset
+#   npm run sync-ios-icon
 
 set -euo pipefail
 
@@ -30,6 +32,8 @@ if [[ ! -d "${APP_DIR}/ios" ]]; then
   npx cap add ios
   echo "Attention : vérifiez Info.plist (OAuth, localisation, appareil photo)."
 fi
+
+bash "${SCRIPT_DIR}/sync-ios-app-icon.sh"
 
 echo ""
 echo "Projet iOS prêt."

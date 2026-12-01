@@ -17,7 +17,7 @@ cp .env.dist .env   # puis renseigner les variables (gdp-mobile/.env)
 npm install --ignore-scripts
 ```
 
-`@ign/gdp-tools` est une dépendance Git (`package.json`), consommée via le **`dist/` versionné** dans le repo (comme `@ign/mobile-core`).
+`@ign/gdp-tools` est une dépendance Git (`package.json`), consommée via le `dist/` **versionné** dans le repo (comme `@ign/mobile-core`).
 
 ## Run en dev (local)
 
@@ -83,8 +83,8 @@ Sans relais `__gdp-pdf` en qualif, le bouton **Télécharger les PDF** du panier
 | `VITE_MATOMO_URL`                | Serveur Matomo ([docs/MATOMO.md](./docs/MATOMO.md)) |
 | `VITE_MATOMO_SITE_ID`            | Site Matomo (prod : `19`) |
 
+## Déploiement avec tag
 
-## Déploiement avec tag 
 !! A terme, cette commande lancera aussi le déploiement sur les stores. !!
 Un numéro semver dans `package.json`, recopié dans Android / iOS. Pas de suffixe. Le `versionCode` Android et le `CURRENT_PROJECT_VERSION` iOS valent `major × 10000 + minor × 100 + patch` (`4.0.1` → `40001`). L’écran **À propos** affiche la version semver.
 
@@ -177,13 +177,13 @@ Build web + sync, puis Xcode : `open ios/App/App.xcodeproj`.
 | `npm run preview:qualif` | Aperçu local du build qualif |
 | `npm run setup-android` | Première config Android |
 | `npm run setup-ios` | Première config iOS (macOS) |
+| `npm run sync-ios-icon` | Recopie `resources/apple_app_store_icon_1024.png` vers l’asset AppIcon iOS |
 | `npm run generate-apk` | Produit le fichier APK debug |
 | `npm run run-apk` | Build, installe et lance l’APK sur le téléphone USB |
 | `npm run bump:version -- 4.0.1` | Version + commit + tag `v4.0.1` |
 | `npm run lint` | ESLint |
 | `npm run lint:css-modules` | Contrôle des CSS modules |
 | `npm run knip` | Fichiers, dépendances et exports inutilisés |
-
 
 ## Documentation
 
