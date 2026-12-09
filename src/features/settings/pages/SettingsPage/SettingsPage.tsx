@@ -132,16 +132,16 @@ export function SettingsPage({ isOpen, onClose }: SettingsPageProps) {
         </section>
 
         <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Onboarding</h2>
+          <h2 className={styles.sectionTitle}>Découverte de l'application</h2>
           <div className={styles.settingRow}>
-            <span className={styles.settingLabel}>Réactiver l&apos;onboarding</span>
+            <span className={styles.settingLabel}>Réactiver la découverte de l'application</span>
             <Toggle
               checked={!welcomeSeen}
               onChange={handleReactivateOnboarding}
             />
           </div>
           <p className={styles.modeHint}>
-            Permet de revoir l’onboarding même s&apos;il a déjà été consulté.
+            Permet de revoir l'animation même si elle a déjà été consultée.
           </p>
         </section>
 
