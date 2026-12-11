@@ -80,8 +80,8 @@ export function WebPdfCartPanel({
     >
       <p className={styles.intro}>
         Sur la carte, maintenez{' '}
-        <kbd className={styles.kbd}>Maj</kbd> puis tracez un rectangle (tuiles WMS / GetFeatureInfo).
-        Maximum {WEB_PDF_CART_MAX_ENTRIES} repères.
+        <kbd className={styles.kbd}>Maj</kbd> puis tracez un rectangle.
+        Maximum {WEB_PDF_CART_MAX_ENTRIES} points.
       </p>
 
       {downloadError ? (
