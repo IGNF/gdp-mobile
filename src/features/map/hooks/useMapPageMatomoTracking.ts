@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 import type { LeftMenuOverlayRoute } from '@/app/components/LeftMenu';
 import {
   trackLogout,
   trackMapPanelOpen,
   trackMenuItemOpen,
+  trackPageView,
   trackPdfCartPanelOpen,
 } from '@/infra/analytics/matomo';
 
@@ -21,6 +23,8 @@ interface UseMapPageMatomoTrackingOptions {
   isLegendOpen: boolean;
   isLayersPanelOpen: boolean;
   isPdfCartOpen: boolean;
+  /** Fiche point ou wizard de signalement affiché (écrans suivis en pages vues virtuelles). */
+  isVirtualScreenOpen: boolean;
 }
 
 export function useMapPageMatomoTracking({
@@ -28,7 +32,19 @@ export function useMapPageMatomoTracking({
   isLegendOpen,
   isLayersPanelOpen,
   isPdfCartOpen,
+  isVirtualScreenOpen,
 }: UseMapPageMatomoTrackingOptions): void {
+  const { pathname } = useLocation();
+
+  // Fermeture de la fiche / du wizard : renvoyer la page vue de la route réelle, sinon Matomo
+  // attribue à la fiche tout le temps passé ensuite sur la carte. Sans effet si la route est
+  // déjà la dernière page vue (montage initial).
+  useEffect(() => {
+    if (!isVirtualScreenOpen) {
+      trackPageView(pathname);
+    }
+  }, [isVirtualScreenOpen, pathname]);
+
   useEffect(() => {
     if (!activeOverlay) {
       return;

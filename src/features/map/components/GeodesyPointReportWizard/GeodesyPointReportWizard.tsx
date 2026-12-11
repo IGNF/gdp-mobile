@@ -28,7 +28,11 @@ import {
   buildGdpWizardThemeFormAttributes,
 } from '@/features/report/utils/gdpWizardThemeAttributes';
 import { buildGeodesyPointReportThemeAttributesForSubmit } from '@/features/report/utils/geodesyReportTheme';
-import { trackReportDraftSaved } from '@/infra/analytics/matomo';
+import {
+  trackReportDraftSaved,
+  trackReportWizardStep,
+  type ReportWizardTrackingStep,
+} from '@/infra/analytics/matomo';
 import { deleteLocalReportDraft, saveLocalReportDraft } from '@/infra/storage/localReportDraftsStore';
 import { Button } from '@/shared/ui/Button';
 import IconClose from '@/shared/assets/icons/icon-close.svg?react';
@@ -82,6 +86,24 @@ function GeodesyPointReportWizardContent({ isOpen, context, onClose }: GeodesyPo
   const mediaStep = isConform === false ? 2 : 1;
   const summaryStep = isConform === false ? 3 : 2;
   const confirmationStep = summaryStep + 1;
+  const trackingStep: ReportWizardTrackingStep =
+    step === 0
+      ? 'conformity'
+      : isConform === false && step === 1
+        ? 'reason'
+        : step === mediaStep
+          ? 'media'
+          : step === summaryStep
+            ? 'summary'
+            : 'confirmation';
+
+  // Page vue virtuelle par étape affichée : fil de navigation et entonnoir dans Matomo.
+  useEffect(() => {
+    if (isOpen) {
+      trackReportWizardStep(trackingStep);
+    }
+  }, [isOpen, trackingStep]);
+
   const form = useGeodesyPointReportForm({
     reportContext,
     initialComment: '',

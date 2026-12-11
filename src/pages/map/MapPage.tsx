@@ -203,12 +203,6 @@ function MapPageView() {
   }, [isTabbarVisible]);
   const [activeOverlay, setActiveOverlay] = useState<LeftMenuOverlayRoute | null>(null);
 
-  useMapPageMatomoTracking({
-    activeOverlay,
-    isLegendOpen,
-    isLayersPanelOpen: layersFlowView !== null,
-    isPdfCartOpen,
-  });
 
   const [geodesyMode, setGeodesyMode] = useState<GdpGeodesyMode>(GDP_GEODESY_DEFAULT_MODE);
   const [wfsClusterPreferences, setWfsClusterPreferences] = useState<GdpWfsClusterPreferences>(
@@ -263,6 +257,14 @@ function MapPageView() {
     enabled: true,
     attributeCatalog: geodesy.catalog.attributes,
     pictoUrlMaps: geodesy.catalog.wfsPictoUrlMaps,
+  });
+
+  useMapPageMatomoTracking({
+    activeOverlay,
+    isLegendOpen,
+    isLayersPanelOpen: layersFlowView !== null,
+    isPdfCartOpen,
+    isVirtualScreenOpen: mapClick.pendingAction !== null || reportWizardContext !== null,
   });
 
   useUserLocationMarker({

@@ -76,7 +76,10 @@ export function initMatomo(): void {
   document.head.appendChild(script);
 }
 
-export function trackPageView(pathname: string): void {
+/** Dernière page vue envoyée (route réelle ou page virtuelle). */
+let lastPageViewPath: string | null = null;
+
+function sendPageView(path: string, title: string, url: string): void {
   if (!config.matomo.enabled) {
     return;
   }
@@ -84,12 +87,32 @@ export function trackPageView(pathname: string): void {
   initMatomo();
 
   const paq = getPaq();
-  const title = resolvePageTitle(pathname);
-
   paq.push(['setCustomDimension', DIMENSION.platform, Capacitor.getPlatform()]);
-  paq.push(['setCustomUrl', window.location.href]);
+  paq.push(['setCustomUrl', url]);
   paq.push(['setDocumentTitle', title]);
   paq.push(['trackPageView']);
+  lastPageViewPath = path;
+}
+
+/**
+ * Page vue d’une route réelle. Ignorée si c’est déjà la dernière page vue : permet de
+ * « revenir » sur la route après une page virtuelle sans doubler la page vue initiale.
+ */
+export function trackPageView(pathname: string): void {
+  if (pathname === lastPageViewPath) {
+    return;
+  }
+  sendPageView(pathname, resolvePageTitle(pathname), window.location.href);
+}
+
+/**
+ * Page vue d’un écran sans URL (fiche point, étape du signalement) : reconstitue le fil de
+ * navigation dans Matomo (journal des visites, transitions, entonnoirs). `path` est une URL
+ * inventée sous la base de l’app, jamais une route du router.
+ */
+function trackVirtualPageView(path: string, title: string): void {
+  const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+  sendPageView(path, title, `${window.location.origin}${basePath}${path}`);
 }
 
 function trackEvent(
@@ -222,9 +245,17 @@ const POINT_FICHE_VARIANT_LABELS: Record<PointFicheTrackingVariant, string> = {
   rgp: 'Station RGP',
 };
 
+const POINT_FICHE_VARIANT_SLUGS: Record<PointFicheTrackingVariant, string> = {
+  geodesy: 'geodesie',
+  nivellement: 'nivellement',
+  rgp: 'station-rgp',
+};
+
 /** Ouverture d’une fiche repère sur la carte (clic ou coordonnée programmatique). */
 export function trackPointFicheOpen(variant: PointFicheTrackingVariant): void {
-  trackEvent('Fiche point', 'Ouvrir fiche', POINT_FICHE_VARIANT_LABELS[variant]);
+  const label = POINT_FICHE_VARIANT_LABELS[variant];
+  trackVirtualPageView(`/map/fiche/${POINT_FICHE_VARIANT_SLUGS[variant]}`, `Fiche point – ${label}`);
+  trackEvent('Fiche point', 'Ouvrir fiche', label);
 }
 
 /** « S’y rendre » : `navigationAppLabel` = Google Maps ou Plans. */
@@ -365,6 +396,22 @@ const REPORT_SUBMISSION_FAILURE_LABELS: Record<ReportSubmissionFailure, string> 
   authRequired: 'Connexion requise',
   reportCreationFailed: 'Création impossible',
 };
+
+/** Étape affichée du wizard de signalement (sans donnée saisie). */
+export type ReportWizardTrackingStep = 'conformity' | 'reason' | 'media' | 'summary' | 'confirmation';
+
+const REPORT_WIZARD_STEPS: Record<ReportWizardTrackingStep, { slug: string; title: string }> = {
+  conformity: { slug: 'conformite', title: 'Conformité' },
+  reason: { slug: 'motif', title: 'Motif de non-conformité' },
+  media: { slug: 'photos', title: 'Photos et commentaire' },
+  summary: { slug: 'recapitulatif', title: 'Récapitulatif' },
+  confirmation: { slug: 'confirmation', title: 'Confirmation' },
+};
+
+export function trackReportWizardStep(step: ReportWizardTrackingStep): void {
+  const { slug, title } = REPORT_WIZARD_STEPS[step];
+  trackVirtualPageView(`/map/signalement/${slug}`, `Signalement – ${title}`);
+}
 
 function formatConformity(isConform: boolean): string {
   return isConform ? 'Conforme' : 'Non conforme';
