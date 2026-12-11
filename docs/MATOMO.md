@@ -28,6 +28,7 @@ Les panneaux ouverts par-dessus la carte et les actions ponctuelles ne changent 
 
 | Catégorie           | Ce qui est mesuré                                                                                          | Question                                                                                                                          |
 | ------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **Accueil**         | Onboarding ignoré, avec l’étape à laquelle l’utilisateur passe                                             | À quelle étape les nouveaux utilisateurs passent-ils l’accueil ?                                                                  |
 | **Menu**            | Ouverture des rubriques Mon compte, Paramètres, Communauté, Aide, À propos                                 | Quelles rubriques du menu sont réellement utilisées ?                                                                             |
 | **Carte**           | Ouverture des panneaux Légende et Couches                                                                  | La légende et le choix des couches sont-ils trouvés ?                                                                             |
 | **Fiche point**     | Ouverture d’une fiche (géodésie, nivellement, station RGP), « S’y rendre », fiche PDF, fiche station RGP    | Combien de fiches sont consultées, de quel type ? Les utilisateurs se rendent-ils sur les points ?                                |
@@ -133,7 +134,7 @@ Au premier affichage, le script `matomo.js` est injecté dynamiquement. À chaqu
 
 | Route                      | Titre Matomo              |
 | -------------------------- | ------------------------- |
-| `/welcome`                 | Accueil                   |
+| `/welcome`                 | Accueil – Étape 1         |
 | `/login`                   | Connexion                 |
 | `/auth/callback`           | Finalisation connexion    |
 | `/map`                     | Carte                     |
@@ -145,7 +146,7 @@ Au premier affichage, le script `matomo.js` est injecté dynamiquement. À chaqu
 | `/reports/:id`             | Détail du signalement     |
 
 
-Les overlays du menu et les panneaux carte ne changent pas l’URL : ils sont comptés via des **événements** (`trackMenuItemOpen`, `trackMapPanelOpen`), pas des pages vues. La fiche point et le signalement, eux, envoient des [pages vues virtuelles](#pages-vues-virtuelles).
+Les panneaux carte (Couches, Légende, Filtres, Panier) ne changent pas l’URL et sont comptés uniquement via des **événements** (`trackMapPanelOpen`, `trackPdfCartPanelOpen`) : ce sont des outils ouverts quelques secondes sans quitter la carte. L’onboarding, les rubriques du menu, la fiche point et le signalement envoient des [pages vues virtuelles](#pages-vues-virtuelles).
 
 ## Pages vues virtuelles
 
@@ -153,6 +154,8 @@ Matomo reconstitue le parcours (journal des visites, **Transitions**, pages d’
 
 | Écran | URL virtuelle | Titre Matomo | Déclencheur |
 | --- | --- | --- | --- |
+| Accueil – étapes 2 et suivantes | `/welcome/etape-2`, `/welcome/etape-3` | `Accueil – Étape 2`, … | Bouton « Suivant » (`trackOnboardingStep`) ; l’étape 1 est la page vue de la route `/welcome` |
+| Rubrique du menu | `/menu/mon-compte`, `/menu/parametres`, `/menu/communaute`, `/menu/aide`, `/menu/a-propos`, `/menu/deconnexion` | `Mon compte`, `Paramètres`, … | Overlay ouvert depuis le menu latéral (`trackMenuPageView`, avec l’événement `Ouvrir rubrique`) |
 | Fiche point | `/map/fiche/geodesie`, `/map/fiche/nivellement`, `/map/fiche/station-rgp` | `Fiche point – Géodésie`, … | Fiche réellement affichée (`trackPointFicheOpen`, avec l’événement `Ouvrir fiche`) |
 | Signalement – étape 1 | `/map/signalement/conformite` | `Signalement – Conformité` | Étape affichée du wizard (`trackReportWizardStep`) |
 | Signalement – motif (non conforme) | `/map/signalement/motif` | `Signalement – Motif de non-conformité` | idem |
@@ -160,11 +163,11 @@ Matomo reconstitue le parcours (journal des visites, **Transitions**, pages d’
 | Signalement – récapitulatif | `/map/signalement/recapitulatif` | `Signalement – Récapitulatif` | idem |
 | Signalement – confirmation | `/map/signalement/confirmation` | `Signalement – Confirmation` | Brouillon enregistré |
 
-**Retour à la carte.** À la fermeture de la fiche et du wizard, la page vue de la route réelle (`Carte`, ou `Recherche` si la fiche était ouverte depuis la recherche) est renvoyée (`useMapPageMatomoTracking`, option `isVirtualScreenOpen`). Sans ce retour, Matomo attribuerait à la fiche tout le temps passé ensuite sur la carte. `trackPageView` ignore une route qui est déjà la dernière page vue : pas de doublon au montage initial ni quand la fermeture s’accompagne d’une navigation (ex. « Voir mes signalements »).
+**Retour à la carte.** À la fermeture de la fiche, du wizard ou d’une rubrique du menu, la page vue de la route réelle (`Carte`, ou `Recherche` si la fiche était ouverte depuis la recherche) est renvoyée (`useMapPageMatomoTracking`, option `isVirtualScreenOpen`). Sans ce retour, Matomo attribuerait à la fiche tout le temps passé ensuite sur la carte. `trackPageView` ignore une route qui est déjà la dernière page vue : pas de doublon au montage initial ni quand la fermeture s’accompagne d’une navigation (ex. « Voir mes signalements »).
 
-**Lecture.** Exemple de parcours : `Carte` → `Fiche point – Nivellement` → `Signalement – Conformité` → `Signalement – Photos et commentaire` → `Signalement – Récapitulatif` → `Signalement – Confirmation` → `Mes signalements`. Un entonnoir Matomo sur les URL `/map/signalement/…` montre à quelle étape les utilisateurs abandonnent.
+**Lecture.** Exemple de parcours : `Carte` → `Fiche point – Nivellement` → `Signalement – Conformité` → `Signalement – Photos et commentaire` → `Signalement – Récapitulatif` → `Signalement – Confirmation` → `Mes signalements`. Un entonnoir Matomo sur les URL `/map/signalement/…` montre à quelle étape les utilisateurs abandonnent ; de même `/welcome` → `/welcome/etape-2` → `/welcome/etape-3` pour l’onboarding (complété par l’événement `Ignorer accueil`).
 
-**À savoir.** Ces pages vues gonflent le total des pages vues (une page vue ≠ un écran routé) et réduisent mécaniquement le temps passé sur `Carte`. Les événements `Ouvrir fiche` restent la référence pour compter les fiches ouvertes.
+**À savoir.** Ces pages vues gonflent le total des pages vues (une page vue ≠ un écran routé) et réduisent mécaniquement le temps passé sur `Carte`. Les événements `Ouvrir fiche` et `Ouvrir rubrique` restent la référence pour compter les ouvertures.
 
 ## Entonnoir connexion
 
@@ -195,6 +198,16 @@ Objectif possible : action `Connexion réussie` ; entonnoir en trois étapes (pa
 
 Helpers : `trackLoginSsoStarted`, `trackLoginSuccess`, `trackLoginFailed`, `trackLogout`, `trackCommunityAutoJoinRequested`, `trackCommunityAutoJoinFailed`.
 
+## Accueil (onboarding)
+
+| Catégorie | Action            | Nom                           | Déclencheur                                       |
+| --------- | ----------------- | ----------------------------- | ------------------------------------------------- |
+| `Accueil` | `Ignorer accueil` | `Étape 1`, `Étape 2`, …       | Bouton « Ignorer » du carrousel (`WelcomePage`)   |
+
+Les étapes elles-mêmes sont des pages vues (voir [Pages vues virtuelles](#pages-vues-virtuelles)). Un parcours complet se termine par la page vue de la route suivante (`Carte` ou `Connexion`) après le bouton « Commencer ».
+
+Helpers : `trackOnboardingStep`, `trackOnboardingSkipped`.
+
 ## Menu et panneaux carte
 
 Sur `/map`, le menu latéral et les panneaux n’ont pas de route React Router. Le hook `useMapPageMatomoTracking` (dans `MapPage`) envoie un événement à chaque ouverture :
@@ -207,7 +220,9 @@ Sur `/map`, le menu latéral et les panneaux n’ont pas de route React Router. 
 | `Panier PDF` | `Ouvrir panier`   | —                                                        | Bouton flottant panier, ou ouverture auto après un ajout par zone |
 
 
-Helpers : `trackMenuItemOpen`, `trackMapPanelOpen`, `trackPdfCartPanelOpen`.
+Chaque rubrique envoie aussi une page vue virtuelle `/menu/<slug>` (voir [Pages vues virtuelles](#pages-vues-virtuelles)).
+
+Helpers : `trackMenuItemOpen`, `trackMenuPageView`, `trackMapPanelOpen`, `trackPdfCartPanelOpen`.
 
 Les liens externes du menu (ex. « Je donne mon avis ») sont décrits dans [Liens sortants](#liens-sortants).
 
@@ -359,7 +374,7 @@ Matomo présente les catégories, les actions et les noms dans des rapports sép
 
 | Champ         | Rôle                         | Règle                                                                                                     |
 | ------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------- |
-| **Catégorie** | La fonctionnalité            | Liste courte et stable : `Menu`, `Carte`, `Fiche point`, `Couche`, `Filtre géodésie`, `Géolocalisation`, `Signalement`, `Panier PDF`, `Auth`, `Lien sortant` |
+| **Catégorie** | La fonctionnalité            | Liste courte et stable : `Accueil`, `Menu`, `Carte`, `Fiche point`, `Couche`, `Filtre géodésie`, `Géolocalisation`, `Signalement`, `Panier PDF`, `Auth`, `Lien sortant` |
 | **Action**    | Le geste précis              | **Unique dans toute l’application**, verbe + objet (`Ouvrir fiche`, `Afficher couche`). Ne jamais réutiliser une action générique (`Ouverture`) dans plusieurs catégories. |
 | **Nom**       | La variante, et rien d’autre | Pas de préfixe de contexte, pas de nombre (`Nivellement`, `Plan IGN`, `Google Maps`). Peut être absent. |
 | **Valeur**    | Les quantités                | Nombre de repères, de photos, de filtres actifs. Jamais de nombre dans le nom (une ligne par valeur).    |

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { ONBOARDING_STEPS } from '@/features/welcome/constants/onboardingSteps';
 import { useFirstRun } from '@/features/welcome/hooks/useFirstRun';
+import { trackOnboardingSkipped, trackOnboardingStep } from '@/infra/analytics/matomo';
 import { Button } from '@/shared/ui/Button';
 import { config } from '@/shared/config/env';
 
@@ -20,6 +21,13 @@ export function WelcomePage() {
     }
   }, [isFirstRun, navigate, nextRoute]);
 
+  // Étape 1 = page vue de la route `/welcome` ; les suivantes en pages vues virtuelles (entonnoir).
+  useEffect(() => {
+    if (isFirstRun && stepIndex > 0) {
+      trackOnboardingStep(stepIndex + 1);
+    }
+  }, [isFirstRun, stepIndex]);
+
   if (isFirstRun === false) {
     return null;
   }
@@ -30,6 +38,11 @@ export function WelcomePage() {
   const finish = () => {
     markAsSeen();
     navigate(nextRoute);
+  };
+
+  const skip = () => {
+    trackOnboardingSkipped(stepIndex + 1);
+    finish();
   };
 
   const handleNext = () => {
@@ -75,7 +88,7 @@ export function WelcomePage() {
               <Button
                 className={`${styles.footerButton} ${styles.footerOutline}`}
                 variant="outline"
-                onClick={finish}
+                onClick={skip}
               >
                 Ignorer
               </Button>

@@ -264,7 +264,8 @@ function MapPageView() {
     isLegendOpen,
     isLayersPanelOpen: layersFlowView !== null,
     isPdfCartOpen,
-    isVirtualScreenOpen: mapClick.pendingAction !== null || reportWizardContext !== null,
+    isVirtualScreenOpen:
+      mapClick.pendingAction !== null || reportWizardContext !== null || activeOverlay !== null,
   });
 
   useUserLocationMarker({

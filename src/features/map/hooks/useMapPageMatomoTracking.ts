@@ -6,16 +6,19 @@ import {
   trackLogout,
   trackMapPanelOpen,
   trackMenuItemOpen,
+  trackMenuPageView,
   trackPageView,
   trackPdfCartPanelOpen,
 } from '@/infra/analytics/matomo';
 
-const MENU_OVERLAY_LABELS: Record<Exclude<LeftMenuOverlayRoute, '/logout'>, string> = {
-  '/my-account': 'Mon compte',
-  '/settings': 'Paramètres',
-  '/community': 'Communauté',
-  '/help': 'Aide',
-  '/about': 'À propos',
+/** Libellé Matomo et slug de page vue virtuelle (`/menu/<slug>`) de chaque rubrique. */
+const MENU_OVERLAYS: Record<LeftMenuOverlayRoute, { label: string; slug: string }> = {
+  '/my-account': { label: 'Mon compte', slug: 'mon-compte' },
+  '/settings': { label: 'Paramètres', slug: 'parametres' },
+  '/community': { label: 'Communauté', slug: 'communaute' },
+  '/help': { label: 'Aide', slug: 'aide' },
+  '/about': { label: 'À propos', slug: 'a-propos' },
+  '/logout': { label: 'Déconnexion', slug: 'deconnexion' },
 };
 
 interface UseMapPageMatomoTrackingOptions {
@@ -23,7 +26,7 @@ interface UseMapPageMatomoTrackingOptions {
   isLegendOpen: boolean;
   isLayersPanelOpen: boolean;
   isPdfCartOpen: boolean;
-  /** Fiche point ou wizard de signalement affiché (écrans suivis en pages vues virtuelles). */
+  /** Fiche point, wizard de signalement ou rubrique du menu affichés (pages vues virtuelles). */
   isVirtualScreenOpen: boolean;
 }
 
@@ -36,7 +39,7 @@ export function useMapPageMatomoTracking({
 }: UseMapPageMatomoTrackingOptions): void {
   const { pathname } = useLocation();
 
-  // Fermeture de la fiche / du wizard : renvoyer la page vue de la route réelle, sinon Matomo
+  // Fermeture de la fiche / du wizard / d’une rubrique du menu : renvoyer la page vue de la route réelle, sinon Matomo
   // attribue à la fiche tout le temps passé ensuite sur la carte. Sans effet si la route est
   // déjà la dernière page vue (montage initial).
   useEffect(() => {
@@ -50,12 +53,15 @@ export function useMapPageMatomoTracking({
       return;
     }
 
+    const { label, slug } = MENU_OVERLAYS[activeOverlay];
+    trackMenuPageView(slug, label);
+
     if (activeOverlay === '/logout') {
       trackLogout();
       return;
     }
 
-    trackMenuItemOpen(MENU_OVERLAY_LABELS[activeOverlay]);
+    trackMenuItemOpen(label);
   }, [activeOverlay]);
 
   useEffect(() => {
