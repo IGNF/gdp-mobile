@@ -442,7 +442,7 @@
   flex-direction: column;
   gap: 0.625rem;
   /* Plus de barre d'onglets dessous : même marge basse qu'elle (BottomTabbar.module.css). */
-  padding: 0.75rem 1rem calc(var(--spacing-xl) + var(--safe-bottom));
+  padding: 0.75rem 1rem calc(var(--tabbar-offset) + var(--safe-bottom));
   background: var(--color-bg-page);
 }
 

@@ -218,7 +218,7 @@ a.groupHeader {
 	font-family: var(--font-family-heading);
 	font-size: var(--font-size-lg);
 	font-weight: var(--font-weight-bold);
-	margin: 0 auto calc(var(--spacing-xl) + var(--safe-bottom));
+	margin: 0 auto calc(var(--tabbar-offset) + var(--safe-bottom));
 }
 
 .standaloneItem:hover {
@@ -236,7 +236,7 @@ a.groupHeader {
 	color: var(--color-white);
 	font-weight: var(--font-weight-semibold);
 	padding: var(--spacing-s) var(--spacing-xl);
-	margin: 0 auto calc(var(--spacing-xl) + var(--safe-bottom));
+	margin: 0 auto calc(var(--tabbar-offset) + var(--safe-bottom));
 }
 
 .standaloneItemPrimary:hover {

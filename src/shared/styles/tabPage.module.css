@@ -52,7 +52,7 @@
   /* Marge basse = encombrement de la barre d'onglets (hauteur + marge basse, cf.
      BottomTabbar.module.css) + 1rem : en fin de défilement, le dernier élément reste visible
      au-dessus de la barre. */
-  padding: 1rem 1rem calc(4.5rem + var(--spacing-xl) + var(--safe-bottom) + 1rem);
+  padding: 1rem 1rem calc(var(--tabbar-height) + 1rem);
   display: flex;
   flex-direction: column;
   gap: 1rem;

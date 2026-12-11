@@ -5,7 +5,7 @@
   left: 0;
   right: 0;
   /* Laisse la tabbar cliquable (recherche / signalements / carte). */
-  bottom: calc(var(--map-tabbar-height, 6.5rem) + 1rem);
+  bottom: calc(var(--map-tabbar-height, var(--tabbar-height)) + 1rem);
   z-index: 110;
   border: none;
   padding: 0;

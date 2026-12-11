@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -14,6 +15,10 @@ import '@fontsource/fira-sans/latin-ext-600.css';
 import '@fontsource/fira-sans/latin-700.css';
 import '@fontsource/fira-sans/latin-ext-700.css';
 import './styles/global.css';
+
+if (Capacitor.isNativePlatform()) {
+  document.documentElement.classList.add('platform-native');
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
