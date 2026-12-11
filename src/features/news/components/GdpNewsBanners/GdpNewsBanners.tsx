@@ -52,7 +52,7 @@ export function GdpNewsBanners({ items, onDismiss }: GdpNewsBannersProps) {
       {current.cta ? (
         <TrackedExternalLink
           href={current.cta.url}
-          tracking={{ context: 'Bandeau actualités', label: current.title }}
+          tracking={current.title}
         >
           {current.cta.label}
         </TrackedExternalLink>

@@ -69,7 +69,7 @@ export function MyAccountPage({ isOpen, onClose }: MyAccountPageProps) {
                   className={styles.cameraButton}
                   showIcon={false}
                   aria-label="Modifier la photo"
-                  tracking={{ context: 'Mon compte', label: 'Modifier la photo' }}
+                  tracking="Modifier la photo"
                 >
                   <IconCamera className={styles.photoIcon} aria-hidden />
                 </TrackedExternalLink>
@@ -118,7 +118,7 @@ export function MyAccountPage({ isOpen, onClose }: MyAccountPageProps) {
             <p className={styles.footerNote}>Pour modifier votre profil, rendez-vous sur{' '}
               <TrackedExternalLink
                 href={EXTERNAL_LINKS.ESPACE_COLLABORATIF}
-                tracking={{ context: 'Mon compte', label: 'Espace collaboratif' }}
+                tracking="Espace collaboratif"
               >
                 l'espace collaboratif
               </TrackedExternalLink>

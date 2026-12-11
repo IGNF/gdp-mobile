@@ -11,6 +11,12 @@ import { collabApiClient } from '@/infra/api/collabApiClient';
 import { clearCollabApiCache, getCollabApiCached } from '@/infra/api/collabApiCache';
 import { COLLAB_API_CACHE_KEYS } from '@/infra/api/collabApiKeys';
 import { clearCollabApiClientAuth, ensureCollabApiSession } from '@/infra/api/ensureCollabApiSession';
+import {
+  trackLoginFailed,
+  trackLoginSsoStarted,
+  trackLoginSuccess,
+  type LoginTrackingFailure,
+} from '@/infra/analytics/matomo';
 import { ensureGdpCommunityMembership } from '@/infra/community/ensureGdpCommunityMembership';
 import {
   generateCodeChallengeFromVerifier,
@@ -100,6 +106,7 @@ async function redirectWebOAuthLogin(redirectUri: string): Promise<void> {
     localStorage.removeItem(OAUTH_FORCE_LOGIN_KEY);
   }
 
+  await trackLoginSsoStarted();
   window.location.href = `${config.oAuth.ssoBaseUrl}/auth?${params.toString()}`;
 }
 
@@ -107,6 +114,7 @@ async function completeOAuthCode(code: string, redirectUri: string): Promise<Aut
   const result = await getAuthManager().completeOAuthCallback(code, redirectUri);
 
   if (!result.success) {
+    trackLoginFailed('exchangeFailed');
     return {
       success: false,
       user: null,
@@ -115,6 +123,7 @@ async function completeOAuthCode(code: string, redirectUri: string): Promise<Aut
   }
 
   if (!result.user || !result.tokens?.accessToken) {
+    trackLoginFailed('unknown');
     return {
       success: false,
       user: null,
@@ -165,8 +174,9 @@ async function loginWithNativeOAuth(redirectUri: string): Promise<AuthResult> {
       resolve(result);
     };
 
-    const fail = (message: string) => {
+    const fail = (message: string, failure: LoginTrackingFailure) => {
       localStorage.removeItem(OAUTH_CODE_VERIFIER_KEY);
+      trackLoginFailed(failure);
       settle({ success: false, user: null, error: authError(message) });
     };
 
@@ -185,13 +195,13 @@ async function loginWithNativeOAuth(redirectUri: string): Promise<AuthResult> {
       window.clearTimeout(browserFinishedTimer);
 
       if (callbackUrl.searchParams.get('error')) {
-        fail('La connexion a été refusée ou annulée.');
+        fail('La connexion a été refusée ou annulée.', 'denied');
         return;
       }
 
       const code = callbackUrl.searchParams.get('code');
       if (!code) {
-        fail('Code d’autorisation absent dans l’URL de retour.');
+        fail('Code d’autorisation absent dans l’URL de retour.', 'missingCode');
         return;
       }
 
@@ -199,6 +209,7 @@ async function loginWithNativeOAuth(redirectUri: string): Promise<AuthResult> {
         settle(await completeOAuthCode(code, redirectUri));
       } catch (error) {
         localStorage.removeItem(OAUTH_CODE_VERIFIER_KEY);
+        trackLoginFailed('unknown');
         settle({ success: false, user: null, error: authError('Échec du callback OAuth', error) });
       }
     };
@@ -210,7 +221,7 @@ async function loginWithNativeOAuth(redirectUri: string): Promise<AuthResult> {
       window.clearTimeout(browserFinishedTimer);
       browserFinishedTimer = window.setTimeout(() => {
         if (!handlingCallback) {
-          fail('Connexion annulée.');
+          fail('Connexion annulée.', 'nativeAbandoned');
         }
       }, NATIVE_BROWSER_FINISHED_GRACE_MS);
     };
@@ -219,9 +230,11 @@ async function loginWithNativeOAuth(redirectUri: string): Promise<AuthResult> {
       try {
         listeners.push(await App.addListener('appUrlOpen', (event) => void handleAppUrlOpen(event)));
         listeners.push(await Browser.addListener('browserFinished', handleBrowserFinished));
+        void trackLoginSsoStarted();
         await Browser.open({ url: authUrl });
       } catch (error) {
         localStorage.removeItem(OAUTH_CODE_VERIFIER_KEY);
+        trackLoginFailed('unknown');
         settle({
           success: false,
           user: null,
@@ -362,6 +375,7 @@ async function persistSuccessfulAuth(tokens: CoreAuthTokens, fallbackUser: AppUs
   syncCollabApiClient(tokens);
 
   const refreshed = await fetchCurrentUser({ forceRefresh: true });
+  trackLoginSuccess();
   if (refreshed.success && refreshed.user) {
     return refreshed;
   }
@@ -483,6 +497,7 @@ export async function loginWithOAuth(): Promise<AuthResult> {
       error instanceof Error && error.message
         ? error.message
         : 'Échec de la connexion OAuth';
+    trackLoginFailed('unknown');
     return {
       success: false,
       user: null,
@@ -508,6 +523,7 @@ async function exchangeAuthorizationCode(code: string): Promise<AuthResult> {
         return restored;
       }
 
+      trackLoginFailed('exchangeFailed');
       return {
         success: false,
         user: null,
@@ -525,6 +541,7 @@ async function exchangeAuthorizationCode(code: string): Promise<AuthResult> {
         return restored;
       }
 
+      trackLoginFailed('exchangeFailed');
       return {
         success: false,
         user: null,
@@ -533,6 +550,7 @@ async function exchangeAuthorizationCode(code: string): Promise<AuthResult> {
     }
 
     if (!result.user || !result.tokens?.accessToken) {
+      trackLoginFailed('unknown');
       return {
         success: false,
         user: null,
@@ -542,6 +560,7 @@ async function exchangeAuthorizationCode(code: string): Promise<AuthResult> {
 
     return persistSuccessfulAuth(result.tokens, result.user as AppUser);
   } catch (error) {
+    trackLoginFailed('unknown');
     return {
       success: false,
       user: null,

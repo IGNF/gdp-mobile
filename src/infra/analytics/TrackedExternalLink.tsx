@@ -5,17 +5,14 @@ import { ExternalLink, type ExternalLinkProps } from '@/shared/ui/ExternalLink';
 import { trackOutlinkOpen } from './matomo';
 
 export interface TrackedExternalLinkProps extends ExternalLinkProps {
-  /** Nom Matomo `Contexte – Libellé` (ex. `À propos – Accessibilité`). */
-  tracking: {
-    context: string;
-    label: string;
-  };
+  /** Nom Matomo de l’événement « Ouvrir lien externe » : la destination (ex. `Accessibilité`). */
+  tracking: string;
 }
 
 /** `ExternalLink` avec événement Matomo « Lien sortant » au clic. */
 export function TrackedExternalLink({ tracking, onClick, ...rest }: TrackedExternalLinkProps) {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    trackOutlinkOpen(tracking.context, tracking.label);
+    trackOutlinkOpen(tracking);
     onClick?.(event);
   };
 

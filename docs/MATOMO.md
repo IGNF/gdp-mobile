@@ -26,23 +26,25 @@ Questions auxquelles ces chiffres répondent :
 Les panneaux ouverts par-dessus la carte et les actions ponctuelles ne changent pas d’URL : ils sont comptés comme **événements** (*Comportement → Événements*).
 
 
-| Catégorie           | Ce qui est mesuré                                                                                                                                                                     | Question                                                                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| **Menu**            | Ouverture de Mon compte, Paramètres, Communauté, Aide, À propos                                                                                                                       | Quelles rubriques du menu sont réellement utilisées ?                                                                             |
-| **Auth**            | Déconnexion ; adhésion auto communauté géodésie (demande / échec)                                                                                                                     | Déconnexions ; volume d’auto-adhésions à la communauté 96 après connexion                                                        |
-| **Carte**           | Ouverture de la Légende et du panneau Couches                                                                                                                                         | La légende et le choix des couches sont-ils trouvés ?                                                                             |
-| **Couche**          | Affichage / masquage d’une couche (Géodésie, Réseau GNSS permanent, Mes signalements, fonds IGN…), rechargement des stations RGP, changement de fond sur la mini-carte de signalement | Quelles couches et quels fonds intéressent les utilisateurs ?                                                                     |
-| **Filtre géodésie** | Application des filtres (nombre de filtres actifs), chaque critère retenu séparément (ex. `Filtre – Type de point : RBF`), réinitialisation                                           | Le mode expert est-il utilisé ? Quels critères reviennent le plus ?                                                               |
-| **Géolocalisation** | Passage entre suivi activé, suivi verrouillé et désactivé                                                                                                                             | La géolocalisation sert-elle sur le terrain ?                                                                                     |
-| **Signalement**     | Brouillon enregistré, envoi réussi, envoi partiel (photos non jointes), envoi échoué ; conformité du repère, nombre de photos, point d’entrée (carte ou brouillon)                    | Combien de signalements sont produits et envoyés ? Quelle part échoue, et pourquoi ? Quelle proportion de repères non conformes ? |
-| **Lien sortant**    | « S’y rendre » depuis la fiche point (Google Maps / Plans), ouverture de la fiche PDF, clics sur les liens externes (menu, À propos, Espace collaboratif, actualités…)                | Les utilisateurs se rendent-ils sur les points consultés ? Quelles ressources externes sont consultées ?                           |
+| Catégorie           | Ce qui est mesuré                                                                                          | Question                                                                                                                          |
+| ------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **Menu**            | Ouverture des rubriques Mon compte, Paramètres, Communauté, Aide, À propos                                 | Quelles rubriques du menu sont réellement utilisées ?                                                                             |
+| **Carte**           | Ouverture des panneaux Légende et Couches                                                                  | La légende et le choix des couches sont-ils trouvés ?                                                                             |
+| **Fiche point**     | Ouverture d’une fiche (géodésie, nivellement, station RGP), « S’y rendre », fiche PDF, fiche station RGP    | Combien de fiches sont consultées, de quel type ? Les utilisateurs se rendent-ils sur les points ?                                |
+| **Couche**          | Affichage / masquage d’une couche, rechargement des stations RGP, fond de la mini-carte de signalement     | Quelles couches et quels fonds intéressent les utilisateurs ?                                                                     |
+| **Filtre géodésie** | Application des filtres (nombre de filtres actifs), chaque critère retenu, réinitialisation               | Le mode expert est-il utilisé ? Quels critères reviennent le plus ?                                                               |
+| **Géolocalisation** | Passage entre suivi activé, verrouillé et désactivé                                                        | La géolocalisation sert-elle sur le terrain ?                                                                                     |
+| **Signalement**     | Brouillon enregistré, envoi réussi, envoi sans photos, envoi échoué ; conformité, nombre de photos        | Combien de signalements sont produits et envoyés ? Quelle part échoue, et pourquoi ? Quelle proportion de repères non conformes ? |
+| **Panier PDF**      | Ouverture du panier (web), ajout par zone, vider / retirer, téléchargement groupé                          | Usage du panier d’export PDF ; volume de repères ajoutés ; succès du téléchargement                                               |
+| **Auth**            | Entonnoir connexion (démarrage, réussite, échec avec motif), déconnexion, adhésion auto communauté géodésie | Taux de conversion login ; abandons sur Keycloak ou navigateur in-app ; déconnexions                                              |
+| **Lien sortant**    | Clics sur les liens externes (menu, À propos, Espace collaboratif, actualités…)                            | Quelles ressources externes sont consultées ?                                                                                     |
 
 
 Seules les actions de l’utilisateur sont comptées : la restauration automatique des préférences au démarrage ne génère pas d’événement.
 
 Les clics vers des liens externes sont comptés comme événements de catégorie `Lien sortant` (et non dans le rapport Matomo « Liens sortants », qui reste vide).
 
-**Lecture des rapports.** Matomo présente séparément les catégories, les actions et les noms. Les noms suivent donc la forme `Contexte – Détail` (ex. `Mini-carte – Géodésie`, `Signalement – Carte – Conforme`) pour rester compréhensibles seuls dans le rapport « Noms d’événement ». Pour voir catégorie, action et nom sur une même ligne, utiliser l’icône **Rendre plat** (*Flatten*) sous le tableau des événements.
+**Lecture des rapports.** Chaque action est unique dans toute l’application : le rapport **Actions de l’événement** se lit seul. Pour ventiler une action, cliquer dessus : le détail affiche ses noms. Exemple : action `Ouvrir fiche` → `Géodésie`, `Nivellement`, `Station RGP`. Pour voir catégorie, action et nom sur une même ligne, utiliser l’icône **Rendre plat** (*Flatten*) sous le tableau. Voir [Convention de nommage](#convention-de-nommage-et-nouveaux-événements).
 
 ### 3. Contexte technique (dimensions personnalisées)
 
@@ -51,23 +53,28 @@ Les clics vers des liens externes sont comptés comme événements de catégorie
 | --------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Version app** | ex. `4.0.16`            | Suivre l’adoption des nouvelles versions et relier une variation des stats à une livraison                                                      |
 | **Plateforme**  | `web`, `android`, `ios` | Comparer l’usage navigateur / application mobile. `ios` est déjà prévu : il remontera sans modification dès qu’une application iOS sera publiée |
+| **Point d’entrée signalement** | `Carte`, `Brouillon` | Savoir d’où partent les envois de signalement (wizard sur la carte ou brouillon repris dans « Mes signalements ») |
+| **Environnement** | `production`, `qualification`, `développement` | Isoler les stats de production : qualif et dev local remontent sur le même site Matomo |
 
 
 
 
 ### 4. Indicateurs clés suggérés
 
-- Visites par mois, ventilées par plateforme (web / Android / iOS).
+- Visites par mois, ventilées par plateforme (web / Android / iOS), sur le segment `Environnement = production`.
 - Taux d’utilisation de la carte : visites contenant l’écran Carte / visites totales.
 - Taux de consultation de la recherche et des stations RGP.
-- Part des visites avec au moins un filtre géodésie appliqué (adoption du mode expert).
-- Couches les plus activées.
-- Signalements envoyés par mois (`Envoi réussi` + `Envoi partiel`), part conforme / non conforme.
-- Taux d’échec d’envoi (`Envoi échoué` + `Envoi partiel`) / tentatives, ventilé par motif.
-- Taux de conversion brouillon → envoi (`Envoi réussi` / `Brouillon enregistré`).
+- Fiches ouvertes par mois : action `Ouvrir fiche`, ventilée par nom (`Géodésie`, `Nivellement`, `Station RGP`).
+- Usage de « S’y rendre » : action `S'y rendre`, ventilée par nom (`Google Maps`, `Plans`).
+- Part des visites avec au moins un filtre appliqué (action `Appliquer filtres`, nom `Avec filtres`).
+- Couches les plus affichées (action `Afficher couche`).
+- Signalements envoyés par mois (`Signalement envoyé` + `Signalement envoyé sans photos`), part conforme / non conforme.
+- Taux d’échec d’envoi (`Envoi signalement échoué` + `Signalement envoyé sans photos`) / tentatives, ventilé par motif.
+- Taux de conversion brouillon → envoi (`Signalement envoyé` / `Enregistrer brouillon`), ventilé par point d’entrée (dimension 3).
 - Nombre moyen de photos par signalement (valeur moyenne de l’événement).
-- Usage de « S’y rendre » : nombre d’événements `S'y rendre` par mois, et ventilation Google Maps / Plans.
-- Liens externes les plus cliqués (action `Ouverture` de la catégorie `Lien sortant`).
+- Entonnoir connexion : `Démarrer connexion` → `Connexion réussie` ; échecs par motif (`Connexion échouée`).
+- Panier PDF (web) : ouvertures, ajouts par zone (valeur = repères ajoutés), téléchargements réussis / échoués.
+- Liens externes les plus cliqués (action `Ouvrir lien externe`).
 - Répartition des versions d’application en circulation.
 
 
@@ -101,7 +108,7 @@ VITE_MATOMO_URL=
 VITE_MATOMO_SITE_ID=
 ```
 
-En qualification, préférer un **site Matomo dédié** (autre `VITE_MATOMO_SITE_ID`) pour ne pas mélanger les stats avec la production.
+Production, qualification et développement local remontent sur le **même site Matomo** (19) : il n’y a pas de site dédié. Ils se distinguent par la dimension **Environnement** (4) ; pour les rapports de production, appliquer un segment `Environnement = production`.
 
 La config est centralisée dans `src/shared/config/env.ts` (`config.matomo`). Ne pas lire `import.meta.env` ailleurs.
 
@@ -127,7 +134,8 @@ Au premier affichage, le script `matomo.js` est injecté dynamiquement. À chaqu
 | Route                      | Titre Matomo              |
 | -------------------------- | ------------------------- |
 | `/welcome`                 | Accueil                   |
-| `/login`, `/auth/callback` | Connexion                 |
+| `/login`                   | Connexion                 |
+| `/auth/callback`           | Finalisation connexion    |
 | `/map`                     | Carte                     |
 | `/map/search`              | Recherche                 |
 | `/map/search/rgp`          | Recherche Stations RGP    |
@@ -137,133 +145,175 @@ Au premier affichage, le script `matomo.js` est injecté dynamiquement. À chaqu
 | `/reports/:id`             | Détail du signalement     |
 
 
-Les overlays ne changent pas l’URL : ils sont comptés via des **événements** (`trackOverlayOpen`), pas des pages vues.
+Les overlays ne changent pas l’URL : ils sont comptés via des **événements** (`trackMenuItemOpen`, `trackMapPanelOpen`), pas des pages vues.
 
-## Overlays carte (menu, légende, couches)
+## Entonnoir connexion
 
-Sur `/map`, les panneaux modaux n’ont pas de route React Router. Le hook `useMapPageMatomoTracking` (dans `MapPage`) envoie un événement à chaque ouverture :
+La restauration de session au démarrage de l’app **ne** génère **pas** d’événement « Connexion réussie » : seul un flux OAuth abouti (échange de code + jetons stockés) est compté.
 
-
-| Catégorie | Action        | Nom                                                                                             | Déclencheur                |
-| --------- | ------------- | ----------------------------------------------------------------------------------------------- | -------------------------- |
-| `Menu`    | `Ouverture`   | `Menu – Mon compte`, `Menu – Paramètres`, `Menu – Communauté`, `Menu – Aide`, `Menu – À propos` | Menu latéral → overlay     |
-| `Auth`    | `Déconnexion` | `Menu – Déconnexion`                                                                            | Menu latéral → Déconnexion |
-| `Auth`    | `Adhésion communauté` | `Auth – Communauté géodésie – demande`, `Auth – Communauté géodésie – échec`          | Connexion / restore session : `member.add` communauté 96 |
-| `Carte`   | `Ouverture`   | `Carte – Légende`                                                                               | FAB légende                |
-| `Carte`   | `Ouverture`   | `Carte – Couches`                                                                               | FAB couches / filtres      |
+En web, `Démarrer connexion` précède une navigation pleine page vers Keycloak : la redirection attend que Matomo ait émis la requête (callback de `trackEvent`), au plus 300 ms, pour que l’événement ne soit pas perdu.
 
 
-Helpers : `trackOverlayOpen`, `trackLogout`, `trackCommunityAutoJoinRequested`, `trackCommunityAutoJoinFailed`.
+| Catégorie | Action                | Nom                                                                                  | Déclencheur                                                           |
+| --------- | --------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| `Auth`    | `Démarrer connexion`  | `Web`, `Application`                                                                 | Redirection Keycloak (web) ou ouverture du navigateur in-app (mobile) |
+| `Auth`    | `Connexion réussie`   | `Web`, `Application`                                                                 | Jetons OAuth enregistrés après retour SSO                             |
+| `Auth`    | `Connexion échouée`   | `Refusée ou annulée`, `Navigateur fermé`, `Code absent`, `Échange jetons`, `Autre`   | Annulation Keycloak, fermeture du navigateur in-app, échec d’échange… |
+| `Auth`    | `Déconnexion`         | —                                                                                    | Menu latéral → Déconnexion                                            |
+| `Auth`    | `Adhésion communauté` | `Demandée`, `Échouée`                                                                | Connexion / restauration de session : `member.add` communauté 96      |
 
-Dans Matomo : **Comportement → Événements**, filtrer par catégorie `Menu` ou `Carte`.
+Le motif d’échec est passé explicitement par chaque appelant de `authService.ts` (pas déduit du message d’erreur).
+
+**Lecture suggérée dans Matomo**
+
+1. Page vue **Connexion** (`/login`) : intérêt pour se connecter.
+2. Événement `Démarrer connexion` : clic « Se connecter ».
+3. Événement `Connexion réussie` : conversion.
+4. Ratio `Connexion réussie` / `Démarrer connexion` ; échecs ventilés par nom.
+5. Visites avec page Connexion sans `Démarrer connexion` : abandon avant le clic (ou simple consultation).
+
+Objectif possible : action `Connexion réussie` ; entonnoir en trois étapes (page Connexion → `Démarrer connexion` → `Connexion réussie`).
+
+Helpers : `trackLoginSsoStarted`, `trackLoginSuccess`, `trackLoginFailed`, `trackLogout`, `trackCommunityAutoJoinRequested`, `trackCommunityAutoJoinFailed`.
+
+## Menu et panneaux carte
+
+Sur `/map`, le menu latéral et les panneaux n’ont pas de route React Router. Le hook `useMapPageMatomoTracking` (dans `MapPage`) envoie un événement à chaque ouverture :
+
+
+| Catégorie    | Action            | Nom                                                      | Déclencheur                                              |
+| ------------ | ----------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `Menu`       | `Ouvrir rubrique` | `Mon compte`, `Paramètres`, `Communauté`, `Aide`, `À propos` | Menu latéral → overlay                               |
+| `Carte`      | `Ouvrir panneau`  | `Légende`, `Couches`                                     | Boutons flottants Légende et Couches / filtres           |
+| `Panier PDF` | `Ouvrir panier`   | —                                                        | Bouton flottant panier, ou ouverture auto après un ajout par zone |
+
+
+Helpers : `trackMenuItemOpen`, `trackMapPanelOpen`, `trackPdfCartPanelOpen`.
 
 Les liens externes du menu (ex. « Je donne mon avis ») sont décrits dans [Liens sortants](#liens-sortants).
 
-## Couches carte (panneau Couches, mini-carte signalement)
+## Fiche point
 
-Les changements de couches ne passent pas par React Router : événements Matomo catégorie `Couche`, déclenchés uniquement par une **action utilisateur** (pas la restauration des préférences au chargement).
-
-
-| Action                | Nom (exemples)                                                                                                 | Déclencheur                                                                                              |
-| --------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `Activer` / `Masquer` | `Couches – Mes signalements`, `Couches – Géodésie`, `Couches – Réseau GNSS permanent`, `Couches – Plan IGN`, … | Panneau **Couches** sur `/map` (`MapLayersPanelFlow`)                                                    |
-| `Recharger`           | `Stations RGP – Réseau GNSS permanent`                                                                         | Bouton recharger de la liste des stations RGP, panneau recherche (`useNearestRgpStations`, après succès) |
-| `Changer fond`        | `Mini-carte – Plan IGN`, …                                                                                     | Sélecteur de fond sur la mini-carte (`ReportPositionMap`)                                                |
-| `Activer` / `Masquer` | `Mini-carte – Géodésie`                                                                                        | Case à cocher Géodésie sur la mini-carte                                                                 |
+L’ouverture d’une fiche ne change pas l’URL : un événement est envoyé à chaque affichage effectif (clic sur un repère ou ouverture programmée depuis un signalement / l’historique). Un reclic sur le même repère qui referme la fiche **ne** compte **pas** une nouvelle ouverture.
 
 
-Le préfixe (`Couches` ou `Mini-carte`) regroupe les lignes par origine dans les rapports triés par nom.
+| Catégorie     | Action                  | Nom                                      | Déclencheur                                                      |
+| ------------- | ----------------------- | ---------------------------------------- | ---------------------------------------------------------------- |
+| `Fiche point` | `Ouvrir fiche`          | `Géodésie`, `Nivellement`, `Station RGP` | `useMapGeodesyClick` (fiche réellement affichée)                 |
+| `Fiche point` | `S'y rendre`            | `Google Maps` (web, Android), `Plans` (iOS) | Bouton « S’y rendre » (`MapBottomSheet`)                      |
+| `Fiche point` | `Ouvrir PDF`            | `Fiche`, `Panier`                        | Lien fiche PDF (`MapPointPdfSection`) ou icône PDF d’une ligne du panier |
+| `Fiche point` | `Voir fiche station RGP` | —                                       | Bouton « Voir la fiche » d’une station RGP (`MapPointRgpSheetFooter`) |
 
-Helpers : `trackLayerVisibilityChange`, `trackLayerReload`, `trackMiniMapBasemapChange` dans `src/infra/analytics/matomo.ts`.
 
-Dans Matomo : **Comportement → Événements**, catégorie `Couche`.
+Helpers : `trackPointFicheOpen`, `trackNavigateToPoint`, `trackPointPdfOpen`, `trackRgpStationFicheOpen`.
+
+## Couches (panneau Couches, mini-carte signalement)
+
+Événements déclenchés uniquement par une **action utilisateur** (pas la restauration des préférences au chargement).
+
+
+| Catégorie | Action                     | Nom (exemples)                                                            | Déclencheur                                                                        |
+| --------- | -------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `Couche`  | `Afficher couche` / `Masquer couche` | `Géodésie`, `Réseau GNSS permanent`, `Mes signalements`, `Plan IGN`, … | Panneau **Couches** sur `/map` (`MapLayersPanelFlow`)                    |
+| `Couche`  | `Afficher couche` / `Masquer couche` | `Géodésie (mini-carte)`                                        | Case à cocher Géodésie sur la mini-carte de signalement                            |
+| `Couche`  | `Recharger couche`         | `Réseau GNSS permanent`                                                   | Bouton recharger de la liste des stations RGP (`useNearestRgpStations`, après succès) |
+| `Couche`  | `Changer fond mini-carte`  | `Plan IGN`, …                                                             | Sélecteur de fond sur la mini-carte (`ReportPositionMap`)                          |
+
+
+Helpers : `trackLayerVisibilityChange`, `trackLayerReload`, `trackMiniMapBasemapChange`.
 
 ## Filtres géodésie (mode expert)
 
-Le panneau **Filtres** (`MapGeodesyFiltersPanel`) n’envoie des événements qu’au clic **Appliquer** ou **Réinitialiser** (brouillon), pas à la restauration des préférences au chargement.
+Le panneau **Filtres** (`MapGeodesyFiltersPanel`) n’envoie des événements qu’au clic **Appliquer** ou **Réinitialiser**, pas à la restauration des préférences au chargement.
 
 
-| Catégorie         | Action          | Nom (3ᵉ arg.)                                                                                   | Valeur (4ᵉ arg.)                 |
-| ----------------- | --------------- | ----------------------------------------------------------------------------------------------- | -------------------------------- |
-| `Filtre géodésie` | `Appliquer`     | `Filtres – 3 actifs`, `Filtres – 1 actif`, `Filtres – par défaut`                               | Nombre de filtres actifs (badge) |
-| `Filtre géodésie` | `Critère`       | `Filtre – Type de point : RBF`, `Filtre – Origine : IGN`, `Filtre – Vu en place : 2015–2020`, … | —                                |
-| `Filtre géodésie` | `Réinitialiser` | `Filtres – réinitialisés`                                                                       | —                                |
+| Catégorie         | Action                 | Nom                                                                   | Valeur                   |
+| ----------------- | ---------------------- | --------------------------------------------------------------------- | ------------------------ |
+| `Filtre géodésie` | `Appliquer filtres`    | `Avec filtres`, `Sans filtre`                                         | Nombre de filtres actifs |
+| `Filtre géodésie` | `Choisir critère`      | `Type de point : RBF`, `Origine : IGN`, `Vu en place : 2015–2020`, … | —                        |
+| `Filtre géodésie` | `Réinitialiser filtres` | —                                                                    | —                        |
 
 
-Un clic sur **Appliquer** envoie un événement `Appliquer`, puis un événement `Critère` **par valeur retenue** : un choix multiple avec RBF et RDF cochés produit `Filtre – Type de point : RBF` et `Filtre – Type de point : RDF`. Chaque valeur a ainsi sa propre ligne, cumulable dans le temps, au lieu d’une ligne par combinaison de filtres.
-
-Pour savoir combien de fois un critère a été utilisé : action `Critère`, puis lire la ligne du nom correspondant.
+Un clic sur **Appliquer** envoie `Appliquer filtres`, puis un `Choisir critère` **par valeur retenue** : RBF et RDF cochés produisent `Type de point : RBF` et `Type de point : RDF`. Chaque valeur a ainsi sa propre ligne, au lieu d’une ligne par combinaison de filtres.
 
 Helpers : `trackGeodesyFiltersApplied`, `trackGeodesyFiltersResetDraft` ; critères : `listGeodesyFiltersMatomoCriteria` dans `mapGeodesyFiltersUtils.ts`.
-
-Dans Matomo : **Comportement → Événements**, catégorie `Filtre géodésie`.
 
 ## Géolocalisation (FAB carte)
 
 Le bouton géolocalisation sur `/map` enchaîne trois modes au clic : **suivi activé** → **suivi verrouillé** (recentrage) → **désactivé**. Un événement est envoyé **à chaque clic** sur le FAB (`handleGeolocationButtonClick`), pas quand le suivi s’arrête via déplacement carte, recherche, etc.
 
 
-| Catégorie         | Action | Nom                         |
-| ----------------- | ------ | --------------------------- |
-| `Géolocalisation` | `Mode` | `Suivi position activé`     |
-| `Géolocalisation` | `Mode` | `Suivi position verrouillé` |
-| `Géolocalisation` | `Mode` | `Suivi position désactivé`  |
+| Catégorie         | Action         | Nom                                                  |
+| ----------------- | -------------- | ---------------------------------------------------- |
+| `Géolocalisation` | `Changer mode` | `Suivi activé`, `Suivi verrouillé`, `Suivi désactivé` |
 
 
-Helper : `trackGeolocationMode` dans `src/infra/analytics/matomo.ts`.
-
-Dans Matomo : **Comportement → Événements**, catégorie `Géolocalisation`.
+Helper : `trackGeolocationMode`.
 
 ## Signalements
 
-Deux points d’entrée envoient un signalement, tous deux via `useSubmitGeodesyPointReport` (option `tracking`) :
+Deux points d’entrée envoient un signalement, tous deux via `useSubmitGeodesyPointReport` (option `tracking`). Le point d’entrée est transmis dans la **dimension 3** :
 
 - `Carte` : wizard `GeodesyPointReportWizard` ouvert depuis la fiche point, bouton « Envoyer maintenant » à l’étape de confirmation ;
 - `Brouillon` : bouton « Envoyer » sur `/reports/:id` (`ReportDetailPage`).
 
 
-| Catégorie     | Action                 | Nom (3ᵉ arg.)                                                                              | Valeur (4ᵉ arg.)           | Déclencheur                                                             |
-| ------------- | ---------------------- | ------------------------------------------------------------------------------------------ | -------------------------- | ----------------------------------------------------------------------- |
-| `Signalement` | `Brouillon enregistré` | `Signalement – Conforme` / `Signalement – Non conforme`                                    | Nombre de photos           | Fin du wizard (récapitulatif validé, brouillon local créé)              |
-| `Signalement` | `Envoi réussi`         | `Signalement – Carte – Conforme`, `Signalement – Brouillon – Non conforme`, …              | Nombre de photos           | Signalement créé et photos jointes                                      |
-| `Signalement` | `Envoi partiel`        | idem                                                                                       | Nombre de photos à joindre | Signalement créé, mais l’envoi des photos a échoué (brouillon conservé) |
-| `Signalement` | `Envoi échoué`         | `Signalement – Carte – Connexion requise`, `Signalement – Brouillon – Création impossible` | —                          | Pas de session, ou erreur API à la création                             |
+| Catégorie     | Action                           | Nom                                      | Valeur                     | Dimension 3          | Déclencheur                                                |
+| ------------- | -------------------------------- | ---------------------------------------- | -------------------------- | -------------------- | ---------------------------------------------------------- |
+| `Signalement` | `Enregistrer brouillon`          | `Conforme`, `Non conforme`               | Nombre de photos           | —                    | Fin du wizard (récapitulatif validé, brouillon local créé) |
+| `Signalement` | `Signalement envoyé`             | `Conforme`, `Non conforme`               | Nombre de photos           | `Carte`, `Brouillon` | Signalement créé et photos jointes                         |
+| `Signalement` | `Signalement envoyé sans photos` | `Conforme`, `Non conforme`               | Nombre de photos à joindre | `Carte`, `Brouillon` | Signalement créé, mais l’envoi des photos a échoué         |
+| `Signalement` | `Envoi signalement échoué`       | `Connexion requise`, `Création impossible` | —                        | `Carte`, `Brouillon` | Pas de session, ou erreur API à la création                |
 
 
 Lecture :
 
-- signalements créés côté serveur = `Envoi réussi` + `Envoi partiel` ;
-- tentatives d’envoi = `Envoi réussi` + `Envoi partiel` + `Envoi échoué` ;
-- un brouillon envoyé plus tard depuis « Mes signalements » compte un `Brouillon enregistré` (source carte) puis un envoi `Signalement – Brouillon – …`.
+- signalements créés côté serveur = `Signalement envoyé` + `Signalement envoyé sans photos` ;
+- tentatives d’envoi = ces deux actions + `Envoi signalement échoué` ;
+- un brouillon envoyé plus tard depuis « Mes signalements » compte un `Enregistrer brouillon`, puis un envoi avec dimension 3 = `Brouillon`.
 
-Helpers : `trackReportDraftSaved`, `trackReportSubmitted`, `trackReportSubmittedWithoutPhotos`, `trackReportSubmitFailed` dans `src/infra/analytics/matomo.ts`.
+Helpers : `trackReportDraftSaved`, `trackReportSubmitted`, `trackReportSubmittedWithoutPhotos`, `trackReportSubmitFailed`.
 
-Dans Matomo : **Comportement → Événements**, catégorie `Signalement`. Ces événements sont de bons candidats pour des **objectifs** (ex. objectif « Signalement envoyé » sur catégorie `Signalement`, action `Envoi réussi`).
+Bons candidats pour des **objectifs** Matomo : action `Signalement envoyé`.
+
+## Panier PDF (web)
+
+Fonctionnalité **navigateur uniquement** : pas d’événement sur mobile natif (le panier n’y est pas proposé).
+
+
+| Catégorie    | Action            | Nom                                                                         | Valeur               | Déclencheur                                   |
+| ------------ | ----------------- | --------------------------------------------------------------------------- | -------------------- | --------------------------------------------- |
+| `Panier PDF` | `Ouvrir panier`   | —                                                                           | —                    | Voir [Menu et panneaux carte](#menu-et-panneaux-carte) |
+| `Panier PDF` | `Ajouter zone`    | `Repères ajoutés`, `Limite atteinte`, `Déjà dans le panier`, `Aucun repère`, `Échec` | Repères ajoutés | Rectangle Maj + fin de sélection (`MapPage`) ; `Échec` = erreur WMS/WFS sur la zone |
+| `Panier PDF` | `Vider panier`    | —                                                                           | —                    | Bouton « Vider le panier »                    |
+| `Panier PDF` | `Retirer repère`  | —                                                                           | —                    | Retirer une ligne                             |
+| `Panier PDF` | `Télécharger PDF` | `Réussi`, `Échec`                                                           | Fiches avec URL PDF (si réussi) | Bouton « Télécharger les PDF »    |
+
+L’icône PDF d’une ligne du panier envoie `Fiche point` / `Ouvrir PDF` / `Panier`.
+
+Helpers : `trackPdfCartPanelOpen`, `trackPdfCartAreaAdd`, `trackPdfCartAreaSelectError`, `trackPdfCartClear`, `trackPdfCartRemoveEntry`, `trackPdfCartDownloadSuccess`, `trackPdfCartDownloadFailed`.
 
 ## Liens sortants
 
-Le suivi automatique de Matomo (`enableLinkTracking`) n’est **pas** utilisé : appelé une seule fois au chargement, il ne voit pas les liens rendus ensuite par React (menu, overlays, fiche point), ni les ouvertures via `Browser.open` (Capacitor). Les liens sortants sont donc des **événements explicites**, catégorie `Lien sortant`. Le rapport Matomo « Liens sortants » reste vide.
+Le suivi automatique de Matomo (`enableLinkTracking`) n’est **pas** utilisé : appelé une seule fois au chargement, il ne voit pas les liens rendus ensuite par React (menu, overlays, fiche point), ni les ouvertures via `Browser.open` (Capacitor). Les liens sortants sont donc des **événements explicites**. Le rapport Matomo « Liens sortants » reste vide.
 
-| Catégorie | Action | Nom (exemples) | Déclencheur |
-|---|---|---|---|
-| `Lien sortant` | `S'y rendre` | `Fiche point – Google Maps` (web, Android), `Fiche point – Plans` (iOS) | Bouton « S’y rendre » de la fiche point (`MapBottomSheet`) |
-| `Lien sortant` | `Fiche PDF` | `Fiche point – PDF` | Lien « Télécharger la fiche PDF » (`MapPointPdfSection`) |
-| `Lien sortant` | `Fiche RGP` | `Fiche station RGP – Voir la fiche` | Bouton « Voir la fiche » de la fiche station RGP (`MapPointRgpSheetFooter`) |
-| `Lien sortant` | `Ouverture` | `Menu – Je donne mon avis`, `À propos – Accessibilité`, `Connexion – Créer un compte`, `Connexion – Mot de passe oublié`, `Mon compte – Modifier la photo`, `Mes signalements – Profil Espace collaboratif`, `Actualités – <titre>`, `Bandeau actualités – <titre>`, … | Tout lien `TrackedExternalLink` |
+| Catégorie      | Action                | Nom (exemples)                                                                                                                   | Déclencheur                     |
+| -------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| `Lien sortant` | `Ouvrir lien externe` | `Espace collaboratif`, `Accessibilité`, `Créer un compte`, `Mot de passe oublié`, `Je donne mon avis`, `<titre d’actualité>`, … | Tout lien `TrackedExternalLink` |
 
-Pour un lien externe, utiliser `TrackedExternalLink` (`src/infra/analytics/TrackedExternalLink.tsx`) plutôt que `ExternalLink` (`shared/ui`, qui ne peut pas dépendre d’`infra/`). La prop `tracking` est obligatoire :
+Le nom est la **destination**, pas l’écran d’origine : tous les liens vers l’Espace collaboratif (Communauté, Aide, Mon compte, À propos) se cumulent sur une seule ligne.
+
+Pour un lien externe, utiliser `TrackedExternalLink` (`src/infra/analytics/TrackedExternalLink.tsx`) plutôt que `ExternalLink` (`shared/ui`, qui ne peut pas dépendre d’`infra/`). La prop `tracking` (la destination) est obligatoire :
 
 ```tsx
-<TrackedExternalLink href={url} tracking={{ context: 'À propos', label: 'Accessibilité' }}>
+<TrackedExternalLink href={url} tracking="Accessibilité">
   Accessibilité
 </TrackedExternalLink>
 ```
 
 Pour une ouverture sans balise `<a>` (ex. `Browser.open`), appeler un helper au clic, comme `trackNavigateToPoint`.
 
-Helpers : `trackOutlinkOpen`, `trackNavigateToPoint`, `trackPointPdfOpen`, `trackRgpStationFicheOpen`.
-
-Dans Matomo : **Comportement → Événements**, catégorie `Lien sortant`.
+Helper : `trackOutlinkOpen`.
 
 ## Dimensions personnalisées
 
@@ -272,9 +322,13 @@ Dans Matomo : **Comportement → Événements**, catégorie `Lien sortant`.
 | ----- | ----------- | ------ | -------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | **1** | Version app | visite | version de `gdp-mobile/package.json` (ex. `4.0.16`, via `__APP_VERSION__`) | une fois dans `initMatomo()`, reprise par toutes les requêtes suivantes |
 | **2** | Plateforme  | action | `web`, `android` ou `ios` (`Capacitor.getPlatform()`)                      | avant chaque page vue, reprise par les événements suivants              |
+| **3** | Point d’entrée signalement | action | `Carte` ou `Brouillon`                                       | uniquement avec `Signalement envoyé`, `Signalement envoyé sans photos`, `Envoi signalement échoué` (paramètre `customData` de `trackEvent`) |
+| **4** | Environnement | visite | `production`, `qualification` ou `développement` (`config.matomo.environment`) | une fois dans `initMatomo()` |
 
 
-Ces dimensions doivent être créées dans l’administration Matomo du site concerné, avec les mêmes index, pour apparaître dans les rapports. Si Matomo attribue un autre identifiant à la création, aligner `src/infra/analytics/matomo.ts`.
+Ces dimensions doivent être créées dans l’administration Matomo du site concerné, avec les mêmes index, pour apparaître dans les rapports. Si Matomo attribue un autre identifiant à la création, aligner la constante `DIMENSION` de `src/infra/analytics/matomo.ts`.
+
+`développement` correspond à `npm run dev`. Un APK construit en local (`npm run run-apk`, `generate-apk`) lit `.env` et remonte en `production` : pour ne pas polluer les stats, vider `VITE_MATOMO_URL` / `VITE_MATOMO_SITE_ID` dans `.env` avant de le générer.
 
 La version permet surtout de suivre l’adoption des APK et de relier une variation de stats à une release. Penser à incrémenter `version` dans `gdp-mobile/package.json` à chaque livraison (sinon la valeur par défaut `4.0.0` de `vite.config.ts` est envoyée si le champ est absent).
 
@@ -282,24 +336,29 @@ La version permet surtout de suivre l’adoption des APK et de relier une variat
 
 ## Convention de nommage et nouveaux événements
 
-Matomo affiche les catégories, actions et noms dans des rapports séparés : un nom seul (`Géodésie`, `Brouillon`…) y est ambigu. Règles :
+Matomo présente les catégories, les actions et les noms dans des rapports séparés, avec un seul niveau de détail au clic (catégorie → actions, action → noms). Chaque champ a donc un rôle unique :
 
-- **Nom au format** `Contexte – Détail`, séparateur `–` (tiret demi-cadratin entouré d’espaces), construit par `eventName()` dans `matomo.ts`.
-- **Une valeur agrégeable par événement** : éviter les noms qui concatènent plusieurs informations variables (une ligne par combinaison). Préférer plusieurs événements, comme pour les critères de filtre.
-- **Catégorie = domaine** (`Couche`, `Signalement`…), **action = verbe** (`Activer`, `Envoi réussi`…).
+| Champ         | Rôle                         | Règle                                                                                                     |
+| ------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **Catégorie** | La fonctionnalité            | Liste courte et stable : `Menu`, `Carte`, `Fiche point`, `Couche`, `Filtre géodésie`, `Géolocalisation`, `Signalement`, `Panier PDF`, `Auth`, `Lien sortant` |
+| **Action**    | Le geste précis              | **Unique dans toute l’application**, verbe + objet (`Ouvrir fiche`, `Afficher couche`). Ne jamais réutiliser une action générique (`Ouverture`) dans plusieurs catégories. |
+| **Nom**       | La variante, et rien d’autre | Pas de préfixe de contexte, pas de nombre (`Nivellement`, `Plan IGN`, `Google Maps`). Peut être absent. |
+| **Valeur**    | Les quantités                | Nombre de repères, de photos, de filtres actifs. Jamais de nombre dans le nom (une ligne par valeur).    |
+
+Autres règles :
+
+- **Une seule information variable par nom** : si un événement porte deux informations, préférer plusieurs événements (comme les critères de filtre) ou une dimension personnalisée de portée action (comme le point d’entrée des signalements).
 - **Pas de données personnelles** (e-mail, identifiant de signalement, coordonnées).
 
-`trackEvent` n’est pas exporté : pour un nouvel événement, ajouter un helper dédié dans `src/infra/analytics/matomo.ts` qui applique cette convention, par exemple :
+`trackEvent` n’est pas exporté : pour un nouvel événement, ajouter un helper dédié dans `src/infra/analytics/matomo.ts`, dans la section de sa catégorie, par exemple :
 
 ```ts
-export function trackFavoriteAdded(): void {
-  trackEvent('Favoris', 'Ajout', eventName('Fiche point', 'Favori'));
+export function trackFavoriteAdded(variant: PointFicheTrackingVariant): void {
+  trackEvent('Fiche point', 'Ajouter favori', POINT_FICHE_VARIANT_LABELS[variant]);
 }
 ```
 
-Helpers existants : `trackOverlayOpen`, `trackLogout`, `trackOutlinkOpen`, `trackNavigateToPoint`, `trackPointPdfOpen`, `trackRgpStationFicheOpen`, `trackLayerVisibilityChange`, `trackLayerReload`, `trackMiniMapBasemapChange`, `trackGeodesyFiltersApplied`, `trackGeodesyFiltersResetDraft`, `trackGeolocationMode`, `trackReportDraftSaved`, `trackReportSubmitted`, `trackReportSubmittedWithoutPhotos`, `trackReportSubmitFailed`.
-
-**Changement de nommage (octobre 2026)** : les noms d’événements sont passés au format `Contexte – Détail` et les filtres sont découpés par critère. Sur une période à cheval sur ce changement, anciens noms (ex. `Géodésie (mini-carte)`, `Type de point: RBF · Origine: IGN`) et nouveaux coexistent dans les rapports.
+Puis le documenter dans la section correspondante de ce fichier.
 
 ## Vérification
 
@@ -308,7 +367,7 @@ Helpers existants : `trackOverlayOpen`, `trackLogout`, `trackOutlinkOpen`, `trac
 3. Onglet **Réseau** du navigateur : filtrer `matomo.php` — une requête par écran ou événement.
 4. Matomo → **Visiteurs en temps réel** : vérifier le titre, l’URL et les événements.
 
-En dev local, les visites remontent sur le site configuré (par défaut le site prod `19`) : limiter les tests ou utiliser un site de test.
+En dev local, les visites remontent sur le site prod `19` avec la dimension Environnement = `développement` : elles sont exclues du segment `Environnement = production`.
 
 ## Web, Android et iOS
 

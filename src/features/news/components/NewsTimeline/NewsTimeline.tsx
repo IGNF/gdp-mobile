@@ -59,7 +59,7 @@ export function NewsTimeline({ items, isLoading = false }: NewsTimelineProps) {
                 <TrackedExternalLink
                   href={item.cta.url}
                   className={styles.cta}
-                  tracking={{ context: 'Actualités', label: item.title }}
+                  tracking={item.title}
                 >
                   {item.cta.label}
                 </TrackedExternalLink>

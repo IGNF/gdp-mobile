@@ -41,6 +41,7 @@ coverage/
 *.swo
 *~
 
+.claude/
 
 figma/
 MAJ_IOS.txt

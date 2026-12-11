@@ -47,7 +47,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
       compte sur{' '}
       <TrackedExternalLink
         href={EXTERNAL_LINKS.ESPACE_COLLABORATIF}
-        tracking={{ context: 'Aide', label: 'Espace collaboratif' }}
+        tracking="Espace collaboratif"
         >
         l’Espace collaboratif IGN
       </TrackedExternalLink>.
