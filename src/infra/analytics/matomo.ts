@@ -11,7 +11,7 @@ declare global {
 }
 
 const PAGE_TITLES: Record<string, string> = {
-  '/welcome': 'Accueil',
+  '/welcome': 'Accueil – Étape 1',
   '/login': 'Connexion',
   '/auth/callback': 'Finalisation connexion',
   '/map': 'Carte',
@@ -174,7 +174,27 @@ function platformLabel(): string {
   return Capacitor.isNativePlatform() ? 'Application' : 'Web';
 }
 
+// ── Accueil (onboarding) ──────────────────────────────────────────────────────
+
+/**
+ * Étapes 2 et suivantes du carrousel d’accueil (l’étape 1 est la page vue de la route
+ * `/welcome`). `stepNumber` commence à 1.
+ */
+export function trackOnboardingStep(stepNumber: number): void {
+  trackVirtualPageView(`/welcome/etape-${stepNumber}`, `Accueil – Étape ${stepNumber}`);
+}
+
+/** Bouton « Ignorer » de l’accueil ; nom = étape à laquelle l’utilisateur passe. */
+export function trackOnboardingSkipped(stepNumber: number): void {
+  trackEvent('Accueil', 'Ignorer accueil', `Étape ${stepNumber}`);
+}
+
 // ── Menu et panneaux carte ────────────────────────────────────────────────────
+
+/** Rubrique du menu latéral affichée (overlay plein écran) : page vue virtuelle `/menu/<slug>`. */
+export function trackMenuPageView(slug: string, title: string): void {
+  trackVirtualPageView(`/menu/${slug}`, title);
+}
 
 /** Rubrique du menu latéral (overlay). */
 export function trackMenuItemOpen(item: string): void {
