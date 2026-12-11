@@ -145,7 +145,26 @@ Au premier affichage, le script `matomo.js` est injecté dynamiquement. À chaqu
 | `/reports/:id`             | Détail du signalement     |
 
 
-Les overlays ne changent pas l’URL : ils sont comptés via des **événements** (`trackMenuItemOpen`, `trackMapPanelOpen`), pas des pages vues.
+Les overlays du menu et les panneaux carte ne changent pas l’URL : ils sont comptés via des **événements** (`trackMenuItemOpen`, `trackMapPanelOpen`), pas des pages vues. La fiche point et le signalement, eux, envoient des [pages vues virtuelles](#pages-vues-virtuelles).
+
+## Pages vues virtuelles
+
+Matomo reconstitue le parcours (journal des visites, **Transitions**, pages d’entrée / de sortie, entonnoirs) uniquement à partir des pages vues. Les écrans clés affichés par-dessus la carte envoient donc une page vue avec une URL inventée sous la base de l’app (jamais une route du router) :
+
+| Écran | URL virtuelle | Titre Matomo | Déclencheur |
+| --- | --- | --- | --- |
+| Fiche point | `/map/fiche/geodesie`, `/map/fiche/nivellement`, `/map/fiche/station-rgp` | `Fiche point – Géodésie`, … | Fiche réellement affichée (`trackPointFicheOpen`, avec l’événement `Ouvrir fiche`) |
+| Signalement – étape 1 | `/map/signalement/conformite` | `Signalement – Conformité` | Étape affichée du wizard (`trackReportWizardStep`) |
+| Signalement – motif (non conforme) | `/map/signalement/motif` | `Signalement – Motif de non-conformité` | idem |
+| Signalement – photos | `/map/signalement/photos` | `Signalement – Photos et commentaire` | idem |
+| Signalement – récapitulatif | `/map/signalement/recapitulatif` | `Signalement – Récapitulatif` | idem |
+| Signalement – confirmation | `/map/signalement/confirmation` | `Signalement – Confirmation` | Brouillon enregistré |
+
+**Retour à la carte.** À la fermeture de la fiche et du wizard, la page vue de la route réelle (`Carte`, ou `Recherche` si la fiche était ouverte depuis la recherche) est renvoyée (`useMapPageMatomoTracking`, option `isVirtualScreenOpen`). Sans ce retour, Matomo attribuerait à la fiche tout le temps passé ensuite sur la carte. `trackPageView` ignore une route qui est déjà la dernière page vue : pas de doublon au montage initial ni quand la fermeture s’accompagne d’une navigation (ex. « Voir mes signalements »).
+
+**Lecture.** Exemple de parcours : `Carte` → `Fiche point – Nivellement` → `Signalement – Conformité` → `Signalement – Photos et commentaire` → `Signalement – Récapitulatif` → `Signalement – Confirmation` → `Mes signalements`. Un entonnoir Matomo sur les URL `/map/signalement/…` montre à quelle étape les utilisateurs abandonnent.
+
+**À savoir.** Ces pages vues gonflent le total des pages vues (une page vue ≠ un écran routé) et réduisent mécaniquement le temps passé sur `Carte`. Les événements `Ouvrir fiche` restent la référence pour compter les fiches ouvertes.
 
 ## Entonnoir connexion
 
