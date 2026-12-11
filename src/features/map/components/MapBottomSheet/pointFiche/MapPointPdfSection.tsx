@@ -19,7 +19,7 @@ export function MapPointPdfSection({ pdfUrl }: MapPointPdfSectionProps) {
       target="_blank"
       rel="noopener noreferrer"
       className={styles.pdfDownloadLink}
-      onClick={trackPointPdfOpen}
+      onClick={() => trackPointPdfOpen('Fiche')}
     >
       <span className={styles.pdfDownloadIconSlot}>
         <IconDownload className={styles.pdfDownloadIcon} aria-hidden />

@@ -1,7 +1,12 @@
 import { useEffect } from 'react';
 
 import type { LeftMenuOverlayRoute } from '@/app/components/LeftMenu';
-import { trackLogout, trackOverlayOpen } from '@/infra/analytics/matomo';
+import {
+  trackLogout,
+  trackMapPanelOpen,
+  trackMenuItemOpen,
+  trackPdfCartPanelOpen,
+} from '@/infra/analytics/matomo';
 
 const MENU_OVERLAY_LABELS: Record<Exclude<LeftMenuOverlayRoute, '/logout'>, string> = {
   '/my-account': 'Mon compte',
@@ -15,12 +20,14 @@ interface UseMapPageMatomoTrackingOptions {
   activeOverlay: LeftMenuOverlayRoute | null;
   isLegendOpen: boolean;
   isLayersPanelOpen: boolean;
+  isPdfCartOpen: boolean;
 }
 
 export function useMapPageMatomoTracking({
   activeOverlay,
   isLegendOpen,
   isLayersPanelOpen,
+  isPdfCartOpen,
 }: UseMapPageMatomoTrackingOptions): void {
   useEffect(() => {
     if (!activeOverlay) {
@@ -32,18 +39,24 @@ export function useMapPageMatomoTracking({
       return;
     }
 
-    trackOverlayOpen('Menu', MENU_OVERLAY_LABELS[activeOverlay]);
+    trackMenuItemOpen(MENU_OVERLAY_LABELS[activeOverlay]);
   }, [activeOverlay]);
 
   useEffect(() => {
     if (isLegendOpen) {
-      trackOverlayOpen('Carte', 'Légende');
+      trackMapPanelOpen('Légende');
     }
   }, [isLegendOpen]);
 
   useEffect(() => {
     if (isLayersPanelOpen) {
-      trackOverlayOpen('Carte', 'Couches');
+      trackMapPanelOpen('Couches');
     }
   }, [isLayersPanelOpen]);
+
+  useEffect(() => {
+    if (isPdfCartOpen) {
+      trackPdfCartPanelOpen();
+    }
+  }, [isPdfCartOpen]);
 }

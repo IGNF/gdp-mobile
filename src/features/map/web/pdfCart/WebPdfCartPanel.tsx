@@ -2,7 +2,13 @@ import { GeodesyPointTitle } from '@ign/gdp-tools/react';
 import { useCallback, useState } from 'react';
 
 import { MapOverlaySheet } from '@/features/map/components/MapOverlaySheet';
-import { trackPointPdfOpen } from '@/infra/analytics/matomo';
+import {
+  trackPdfCartClear,
+  trackPdfCartDownloadFailed,
+  trackPdfCartDownloadSuccess,
+  trackPdfCartRemoveEntry,
+  trackPointPdfOpen,
+} from '@/infra/analytics/matomo';
 import { Button } from '@/shared/ui/Button';
 import IconDelete from '@/shared/assets/icons/icon-delete.svg?react';
 import IconPdf from '@/shared/assets/icons/icon-pdf.svg?react';
@@ -41,7 +47,9 @@ export function WebPdfCartPanel({
     try {
       const { downloadWebPdfCart } = await import('./downloadWebPdfCart');
       await downloadWebPdfCart(entries);
+      trackPdfCartDownloadSuccess(pdfCount);
     } catch (error) {
+      trackPdfCartDownloadFailed();
       const message =
         error instanceof Error ? error.message : 'Impossible de générer le PDF fusionné.';
       setDownloadError(message);
@@ -52,7 +60,16 @@ export function WebPdfCartPanel({
 
   const footer = (
     <div className={styles.footer}>
-      <Button type="button" variant="outline" fullWidth disabled={count === 0} onClick={() => clear()}>
+      <Button
+        type="button"
+        variant="outline"
+        fullWidth
+        disabled={count === 0}
+        onClick={() => {
+          trackPdfCartClear();
+          clear();
+        }}
+      >
         Vider le panier
       </Button>
       <Button
@@ -124,7 +141,7 @@ export function WebPdfCartPanel({
                     rel="noopener noreferrer"
                     className={styles.iconActionButton}
                     aria-label={`Ouvrir la fiche PDF de ${entry.title}`}
-                    onClick={trackPointPdfOpen}
+                    onClick={() => trackPointPdfOpen('Panier')}
                   >
                     <IconPdf className={styles.actionIcon} aria-hidden />
                   </a>
@@ -132,7 +149,10 @@ export function WebPdfCartPanel({
                 <button
                   type="button"
                   className={styles.iconActionButton}
-                  onClick={() => remove(entry.key)}
+                  onClick={() => {
+                    trackPdfCartRemoveEntry();
+                    remove(entry.key);
+                  }}
                   aria-label={`Retirer ${entry.title} du panier`}
                 >
                   <IconDelete className={styles.actionIcon} aria-hidden />

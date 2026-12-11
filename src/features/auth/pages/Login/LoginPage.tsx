@@ -86,7 +86,7 @@ export function LoginPage() {
             href={EXTERNAL_LINKS.ESPACE_COLLABORATIF}
             className={styles.outlineButton}
             showIcon={false}
-            tracking={{ context: 'Connexion', label: 'Créer un compte' }}
+            tracking="Créer un compte"
           >
             Créer un compte
             <IconExternalLink className={styles.buttonIcon} aria-hidden />
@@ -96,7 +96,7 @@ export function LoginPage() {
             href={EXTERNAL_LINKS.GEOPF_SSO_RESET_CREDENTIALS}
             className={styles.forgotPasswordLink}
             showIcon={false}
-            tracking={{ context: 'Connexion', label: 'Mot de passe oublié' }}
+            tracking="Mot de passe oublié"
           >
             Mot de passe oublié ?
             <IconExternalLink className={styles.forgotPasswordIcon} aria-hidden />

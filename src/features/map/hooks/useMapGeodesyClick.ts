@@ -4,8 +4,10 @@ import type { Coordinate } from 'ol/coordinate';
 import type Map from 'ol/Map';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 
+import { resolvePointFicheVariant } from '@/features/map/components/MapBottomSheet/pointFiche/resolvePointFicheVariant';
 import type { GeodesyPointDisplay } from '@/features/map/utils/geodesyReportContext';
 import { GDP_GEODESY_POINT_DISPLAY_OPTIONS } from '@/features/map/utils/geodesyReportContext';
+import { trackPointFicheOpen } from '@/infra/analytics/matomo';
 
 export type MapGeodesyClickAction = {
   kind: 'geodesy';
@@ -67,6 +69,8 @@ export function useMapGeodesyClick(map: Map | null, options: UseMapGeodesyClickO
     }
 
     openPointKeyRef.current = pointKey;
+
+    trackPointFicheOpen(resolvePointFicheVariant(pendingAction));
   }, [pendingAction, clearPendingClick]);
 
   const closeActionSheet = useCallback(() => {

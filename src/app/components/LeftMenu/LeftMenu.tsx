@@ -294,7 +294,7 @@ export function LeftMenu({
                     className={styles.groupHeader}
                     showIcon={false}
                     onClick={onClose}
-                    tracking={{ context: 'Menu', label: group.title }}
+                    tracking={group.title}
                   >
                     {content}
                   </TrackedExternalLink>

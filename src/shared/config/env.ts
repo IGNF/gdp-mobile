@@ -2,6 +2,9 @@ const env = import.meta.env;
 
 type Environment = 'production' | 'qualification';
 
+/** Environnement remonté à Matomo (dimension 4) : `npm run dev` se distingue des builds. */
+type MatomoEnvironment = Environment | 'développement';
+
 interface OAuthConfig {
   clientId: string;
   ssoBaseUrl: string;
@@ -32,6 +35,7 @@ interface Config {
     url: string;
     siteId: string;
     enabled: boolean;
+    environment: MatomoEnvironment;
   };
 }
 
@@ -95,6 +99,7 @@ export const config: Config = {
       url,
       siteId,
       enabled: url.length > 0 && siteId.length > 0,
+      environment: env.DEV ? 'développement' : useQualification ? 'qualification' : 'production',
     };
   })(),
 };

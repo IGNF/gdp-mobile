@@ -175,7 +175,7 @@ export function CommunityPage({ isOpen, onClose }: CommunityPageProps) {
           Détails et gestion sur{' '}
           <TrackedExternalLink
             href={EXTERNAL_LINKS.ESPACE_COLLABORATIF}
-            tracking={{ context: 'Communauté', label: 'Espace collaboratif' }}
+            tracking="Espace collaboratif"
           >
             l&apos;Espace collaboratif IGN
           </TrackedExternalLink>

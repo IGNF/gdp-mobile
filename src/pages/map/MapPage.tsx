@@ -47,7 +47,11 @@ import { useWebPdfCartMarkers } from '@/features/map/web/pdfCart/useWebPdfCartMa
 import { useWebPdfCartAreaSelect } from '@/features/map/web/pdfCart/useWebPdfCartAreaSelect';
 import { GDP_GEODESY_POINT_DISPLAY_OPTIONS } from '@/features/map/utils/geodesyReportContext';
 import type { WebPdfCartEntry } from '@/features/map/web/pdfCart/pdfCartTypes';
-import { trackGeolocationMode } from '@/infra/analytics/matomo';
+import {
+  trackGeolocationMode,
+  trackPdfCartAreaAdd,
+  trackPdfCartAreaSelectError,
+} from '@/infra/analytics/matomo';
 import { Gdp_Geolocation } from '@/platform/device/geolocation';
 import { IS_WEB_PLATFORM } from '@/platform/web/isWebPlatform';
 import { Loading } from '@/shared/ui/Loading';
@@ -199,7 +203,12 @@ function MapPageView() {
   }, [isTabbarVisible]);
   const [activeOverlay, setActiveOverlay] = useState<LeftMenuOverlayRoute | null>(null);
 
-  useMapPageMatomoTracking({ activeOverlay, isLegendOpen, isLayersPanelOpen: layersFlowView !== null });
+  useMapPageMatomoTracking({
+    activeOverlay,
+    isLegendOpen,
+    isLayersPanelOpen: layersFlowView !== null,
+    isPdfCartOpen,
+  });
 
   const [geodesyMode, setGeodesyMode] = useState<GdpGeodesyMode>(GDP_GEODESY_DEFAULT_MODE);
   const [wfsClusterPreferences, setWfsClusterPreferences] = useState<GdpWfsClusterPreferences>(
@@ -477,7 +486,8 @@ function MapPageView() {
         return;
       }
 
-      pdfCart.addMany(actions);
+      const addResult = pdfCart.addMany(actions);
+      trackPdfCartAreaAdd(addResult);
       setActiveMapPanel('pdfCart');
     },
     [pdfCart],
@@ -495,6 +505,7 @@ function MapPageView() {
     onAreaSelect: handlePdfCartAreaSelect,
     onAreaSelectError: () => {
       setIsPdfCartAreaSelectLoading(false);
+      trackPdfCartAreaSelectError();
     },
   });
 

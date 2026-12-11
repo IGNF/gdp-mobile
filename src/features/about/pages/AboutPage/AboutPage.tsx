@@ -11,10 +11,6 @@ import IconExternalLink from '@/shared/assets/icons/icon-external-link.svg?react
 import screen from '@/shared/styles/screen.module.css';
 import styles from './AboutPage.module.css';
 
-function aboutTracking(label: string) {
-  return { context: 'À propos', label };
-}
-
 export interface AboutPageProps {
   isOpen: boolean;
   onClose: () => void;
@@ -44,7 +40,7 @@ export function AboutPage({ isOpen, onClose }: AboutPageProps) {
           </div>
           <div>
             Éditée par l’
-            <TrackedExternalLink href="https://www.ign.fr/" tracking={aboutTracking('Site IGN')}>
+            <TrackedExternalLink href="https://www.ign.fr/" tracking="Site IGN">
               Institut national de l’information géographique et forestière
             </TrackedExternalLink>
           </div>
@@ -93,7 +89,7 @@ export function AboutPage({ isOpen, onClose }: AboutPageProps) {
                   conditions de licence, notamment les licences IGN accessibles ici :{' '}
                   <TrackedExternalLink
                     href="https://geoservices.ign.fr/cgu-licences"
-                    tracking={aboutTracking('Licences Géoservices')}
+                    tracking="Licences Géoservices"
                   >
                     Conditions de licences | Géoservices (ign.fr)
                   </TrackedExternalLink>
@@ -122,7 +118,7 @@ export function AboutPage({ isOpen, onClose }: AboutPageProps) {
                   Ces signalements sont stockés localement sur votre téléphone portable ou tablette et accessibles depuis le menu « Enregistrés » et envoyés sur le serveur de l’IGN.
                   Ils sont également accessibles depuis l’<TrackedExternalLink
                     href={EXTERNAL_LINKS.ESPACE_COLLABORATIF}
-                    tracking={aboutTracking('Espace collaboratif')}
+                    tracking="Espace collaboratif"
                   >Espace collaboratif IGN</TrackedExternalLink>.
                 </p>
               </div>
@@ -133,7 +129,7 @@ export function AboutPage({ isOpen, onClose }: AboutPageProps) {
           <article className={styles.legal}>
             <TrackedExternalLink
               href={EXTERNAL_LINKS.DONNEES_PERSONNELLES}
-              tracking={aboutTracking('Données personnelles')}
+              tracking="Données personnelles"
               className={`${styles.legalTrigger} ${styles.legalRowLink}`}
               showIcon={false}
             >
@@ -148,7 +144,7 @@ export function AboutPage({ isOpen, onClose }: AboutPageProps) {
           <article className={styles.legal}>
             <TrackedExternalLink
               href={EXTERNAL_LINKS.ACCESSIBILITE}
-              tracking={aboutTracking('Accessibilité')}
+              tracking="Accessibilité"
               className={`${styles.legalTrigger} ${styles.legalRowLink}`}
               showIcon={false}
             >
@@ -163,7 +159,7 @@ export function AboutPage({ isOpen, onClose }: AboutPageProps) {
           <article className={styles.legal}>
             <TrackedExternalLink
               href={EXTERNAL_LINKS.CODE_SOURCE}
-              tracking={aboutTracking('Code source')}
+              tracking="Code source"
               className={`${styles.legalTrigger} ${styles.legalRowLink}`}
               showIcon={false}
             >
@@ -177,7 +173,7 @@ export function AboutPage({ isOpen, onClose }: AboutPageProps) {
           <article className={styles.legal}>
             <TrackedExternalLink
               href={EXTERNAL_LINKS.LICENCES_OPENSOURCE}
-              tracking={aboutTracking('Licences OpenSource')}
+              tracking="Licences OpenSource"
               className={`${styles.legalTrigger} ${styles.legalRowLink}`}
               showIcon={false}
             >

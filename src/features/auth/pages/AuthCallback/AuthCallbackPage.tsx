@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
+import { trackLoginFailed } from '@/infra/analytics/matomo';
 import {
   consumeOAuthCallbackRetry,
   handleOAuthCallback,
@@ -32,11 +33,13 @@ export function AuthCallbackPage() {
 
     async function processCallback() {
       if (errorParam) {
+        trackLoginFailed('denied');
         setError('La connexion a été refusée ou annulée.');
         return;
       }
 
       if (!code) {
+        trackLoginFailed('missingCode');
         setError('Code d’autorisation absent dans l’URL de retour.');
         return;
       }
@@ -64,6 +67,7 @@ export function AuthCallbackPage() {
         setError(result.error?.message ?? 'Échec de la finalisation de la connexion.');
       } catch {
         if (!cancelled) {
+          trackLoginFailed('unknown');
           setError('Échec de la finalisation de la connexion.');
         }
       }

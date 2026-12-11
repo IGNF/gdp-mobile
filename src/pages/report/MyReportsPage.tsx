@@ -241,7 +241,7 @@ export function MyReportsPage() {
               Pour plus de détails sur vos signalements (statut, historique…), rendez-vous sur{' '}
               <TrackedExternalLink
                 href={EXTERNAL_LINKS.ESPACE_COLLABORATIF_PROFILE}
-                tracking={{ context: 'Mes signalements', label: 'Profil Espace collaboratif' }}
+                tracking="Profil Espace collaboratif"
               >
                 l'espace collaboratif
               </TrackedExternalLink>.
