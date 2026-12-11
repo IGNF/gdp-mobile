@@ -113,16 +113,16 @@ const menuGroups: MenuGroup[] = [
       },
     ],
   },
-  {
-    id: 'questionnaireBug',
-    title: 'Signaler un bug',
-    icon: IconBug,
-    items: [
-      { id: 'questionnaireBug', 
-        label: 'Signaler un bug', 
-        href: EXTERNAL_LINKS.QUESTIONNAIRE_BUG,
-      }],
-  },
+  // {
+  //   id: 'questionnaireBug',
+  //   title: 'Signaler un bug',
+  //   icon: IconBug,
+  //   items: [
+  //     { id: 'questionnaireBug', 
+  //       label: 'Signaler un bug', 
+  //       href: EXTERNAL_LINKS.QUESTIONNAIRE_BUG,
+  //     }],
+  // },
 ];
 
 const standaloneItems: StandaloneItem[] = [
