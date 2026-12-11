@@ -9,10 +9,10 @@
 | @capacitor/geolocation         | MIT          | https://github.com/ionic-team/capacitor-geolocation.git                            | 8.2.6             | Outsystems                                     |
 | @capacitor/ios                 | MIT          | https://github.com/ionic-team/capacitor.git                                        | 8.6.3             | Ionic Team <hi@ionic.io> (https://ionic.io)    |
 | @capacitor/preferences         | MIT          | https://github.com/ionic-team/capacitor-plugins.git                                | 8.0.1             | Ionic <hi@ionicframework.com>                  |
-| @fontsource-variable/open-sans | OFL-1.1      | https://github.com/fontsource/font-files.git                                       | 5.3.0             | Google Inc.                                    |
-| @fontsource/fira-sans          | OFL-1.1      | https://github.com/fontsource/font-files.git                                       | 5.3.0             | Google Inc.                                    |
+| @fontsource-variable/open-sans | OFL-1.1      | https://github.com/fontsource/font-files.git                                       | 5.3.1             | Google Inc.                                    |
+| @fontsource/fira-sans          | OFL-1.1      | https://github.com/fontsource/font-files.git                                       | 5.3.1             | Google Inc.                                    |
 | @ign/gdp-tools                 | GPLv3        | https://github.com/IGNF/gdp-tools.git                                              | 0.2.8             | IGN                                            |
-| @ign/mobile-core               | IGN          | https://github.com/IGNF/mobile-core.git                                            | 1.0.6             | IGN                                            |
+| @ign/mobile-core               | IGN          | https://github.com/IGNF/mobile-core.git                                            | 1.0.8             | IGN                                            |
 | @ign/mobile-device             | IGN          | https://github.com/IGNF/mobile-device.git                                          | 1.0.2             | IGN                                            |
 | collaboratif-client-api        | Propriétaire | ssh://git@gitlab.dockerforge.ign.fr:10022/collaboratif/collaboratif-client-api.git | 2.1.1             | mjacopucci                                     |
 | ol                             | BSD-2-Clause | https://github.com/openlayers/openlayers.git                                       | 10.11.0           |                                                |

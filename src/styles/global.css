@@ -59,9 +59,6 @@
   --safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
   --safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
 
-  /* Espace réservé à la barre d'onglets (BottomTabbar) en bas de la carte. */
-  --tabbar-height: calc(6.5rem + var(--safe-bottom));
-
   /* ── Figma : vert (palette complète 10 nuances) ── */
   --figma-green-1: #e9f6f2;   /* Fond très clair */
   --figma-green-2: #def2ec;   /* Fond clair */
@@ -231,6 +228,11 @@
   --spacing-xl: 2rem;       /* 32px */
   --spacing-2xl: 3rem;      /* 48px */
 
+  /* BottomTabbar (pilule flottante) : hauteur utile, marge esthétique, empreinte carte / listes. */
+  --tabbar-pill-height: 4.5rem;
+  --tabbar-offset: var(--spacing-xl);
+  --tabbar-height: calc(var(--tabbar-pill-height) + var(--tabbar-offset) + var(--safe-bottom));
+
   /* ═════════════════════════════════════════════════════════════════════════ */
   /* BORDER RADIUS TOKENS                                                       */
   /* ═════════════════════════════════════════════════════════════════════════ */
@@ -333,6 +335,11 @@ body {
   padding-top: var(--safe-top);
   min-height: 100vh;
   box-sizing: border-box;
+}
+
+/* Capacitor : moins d’air sous la pilule (safe area déjà dans --safe-bottom). */
+html.platform-native {
+  --tabbar-offset: var(--spacing-xs);
 }
 
 /* ═════════════════════════════════════════════════════════════════════════ */
