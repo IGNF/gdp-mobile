@@ -3,6 +3,7 @@ import { Capacitor } from '@capacitor/core';
 import { RiImageLine } from 'react-icons/ri';
 
 import { ReportPositionEditorSection } from '@/features/report/components/ReportPositionEditorSection';
+import { PHOTO_ACCEPT } from '@/features/report/utils/validatePhotoFormat';
 import type { UseGeodesyPointReportFormReturn } from '@/features/report/hooks/useGeodesyPointReportForm';
 import { Loading } from '@/shared/ui/Loading';
 import IconCamera from '@/shared/assets/icons/icon-camera.svg?react';
@@ -66,7 +67,7 @@ export function ReportWizardStepMedia({ form }: ReportWizardStepMediaProps) {
             <label className={styles.photoSourceButton}>
               <input
                 type="file"
-                accept="image/*"
+                accept={PHOTO_ACCEPT}
                 capture="environment"
                 className={styles.photoInput}
                 onChange={handlePhotoChange}
@@ -80,7 +81,7 @@ export function ReportWizardStepMedia({ form }: ReportWizardStepMediaProps) {
           <label className={styles.photoSourceButton}>
             <input
               type="file"
-              accept="image/*"
+              accept={PHOTO_ACCEPT}
               className={styles.photoInput}
               onChange={handlePhotoChange}
             />

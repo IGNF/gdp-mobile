@@ -22,6 +22,7 @@ import {
 } from '@/features/report/utils/editLocalReportDraft';
 import { fileToDataUrl } from '@/features/report/utils/localReportDraft';
 import { buildGeodesyPointReportContextFromDraft } from '@/features/report/utils/rebuildGeodesyPointReportFromDraft';
+import { PHOTO_ACCEPT, validatePhotoFormat } from '@/features/report/utils/validatePhotoFormat';
 import { validatePhotoLandscape } from '@/features/report/utils/validatePhotoLandscape';
 import { Button } from '@/shared/ui/Button';
 import { Loading } from '@/shared/ui/Loading';
@@ -186,7 +187,13 @@ export function ReportDetailContent({
     setIsPhotoProcessing(true);
     void (async () => {
       try {
-        // Mêmes contrôles que l'étape photo du formulaire : paysage obligatoire, puis compression.
+        // Mêmes contrôles que l'étape photo du formulaire : JPEG et paysage obligatoires, puis compression.
+        const formatResult = await validatePhotoFormat(file);
+        if (!formatResult.valid) {
+          setPhotoError(formatResult.message);
+          return;
+        }
+
         const landscapeResult = await validatePhotoLandscape(file);
         if (!landscapeResult.valid) {
           setPhotoError(landscapeResult.message);
@@ -231,7 +238,7 @@ export function ReportDetailContent({
         {showEditButton('photo') && !isPhotoProcessing ? (
           // Le crayon ouvre directement le sélecteur (appareil photo ou galerie selon l'appareil).
           <label className={joinCSSClassNames(styles.editButton, styles.editButtonOverlay)} aria-label="Modifier la photo">
-            <input type="file" accept="image/*" className={styles.photoInput} onChange={handlePhotoChange} />
+            <input type="file" accept={PHOTO_ACCEPT} className={styles.photoInput} onChange={handlePhotoChange} />
             <IconPencil className={styles.editIcon} aria-hidden />
           </label>
         ) : null}
