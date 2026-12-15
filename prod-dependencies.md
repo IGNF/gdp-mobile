@@ -1,13 +1,13 @@
 | Name                           | License type | Link                                                                               | Installed version | Author                                         |
 | :----------------------------- | :----------- | :--------------------------------------------------------------------------------- | :---------------- | :--------------------------------------------- |
-| @capacitor/android             | MIT          | https://github.com/ionic-team/capacitor.git                                        | 8.6.3             | Ionic Team <hi@ionic.io> (https://ionic.io)    |
+| @capacitor/android             | MIT          | https://github.com/ionic-team/capacitor.git                                        | 8.7.1             | Ionic Team <hi@ionic.io> (https://ionic.io)    |
 | @capacitor/app                 | MIT          | https://github.com/ionic-team/capacitor-plugins.git                                | 8.1.2             | Ionic <hi@ionicframework.com>                  |
 | @capacitor/browser             | MIT          | https://github.com/ionic-team/capacitor-plugins.git                                | 8.0.5             | Ionic <hi@ionicframework.com>                  |
-| @capacitor/core                | MIT          | https://github.com/ionic-team/capacitor.git                                        | 8.6.3             | Ionic Team <hi@ionic.io> (https://ionic.io)    |
+| @capacitor/core                | MIT          | https://github.com/ionic-team/capacitor.git                                        | 8.7.1             | Ionic Team <hi@ionic.io> (https://ionic.io)    |
 | @capacitor/device              | MIT          | https://github.com/ionic-team/capacitor-plugins.git                                | 8.0.3             | Ionic <hi@ionicframework.com>                  |
 | @capacitor/filesystem          | MIT          | https://github.com/ionic-team/capacitor-filesystem.git                             | 8.1.6             | Outsystems                                     |
 | @capacitor/geolocation         | MIT          | https://github.com/ionic-team/capacitor-geolocation.git                            | 8.2.6             | Outsystems                                     |
-| @capacitor/ios                 | MIT          | https://github.com/ionic-team/capacitor.git                                        | 8.6.3             | Ionic Team <hi@ionic.io> (https://ionic.io)    |
+| @capacitor/ios                 | MIT          | https://github.com/ionic-team/capacitor.git                                        | 8.7.1             | Ionic Team <hi@ionic.io> (https://ionic.io)    |
 | @capacitor/preferences         | MIT          | https://github.com/ionic-team/capacitor-plugins.git                                | 8.0.1             | Ionic <hi@ionicframework.com>                  |
 | @fontsource-variable/open-sans | OFL-1.1      | https://github.com/fontsource/font-files.git                                       | 5.3.1             | Google Inc.                                    |
 | @fontsource/fira-sans          | OFL-1.1      | https://github.com/fontsource/font-files.git                                       | 5.3.1             | Google Inc.                                    |
