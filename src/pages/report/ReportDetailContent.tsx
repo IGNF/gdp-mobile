@@ -22,7 +22,7 @@ import {
 } from '@/features/report/utils/editLocalReportDraft';
 import { fileToDataUrl } from '@/features/report/utils/localReportDraft';
 import { buildGeodesyPointReportContextFromDraft } from '@/features/report/utils/rebuildGeodesyPointReportFromDraft';
-import { PHOTO_ACCEPT, validatePhotoFormat } from '@/features/report/utils/validatePhotoFormat';
+import { PHOTO_ACCEPT, PHOTO_LOAD_ERROR_MESSAGE, validatePhotoFormat } from '@/features/report/utils/validatePhotoFormat';
 import { validatePhotoLandscape } from '@/features/report/utils/validatePhotoLandscape';
 import { Button } from '@/shared/ui/Button';
 import { Loading } from '@/shared/ui/Loading';
@@ -202,6 +202,9 @@ export function ReportDetailContent({
 
         const dataUrl = await fileToDataUrl(await compressPhotoFile(file));
         await onDraftChange(updateDraftPhoto(editableDraft, 'photo1', dataUrl));
+      } catch (error) {
+        console.error('Échec du chargement de la photo', error);
+        setPhotoError(PHOTO_LOAD_ERROR_MESSAGE);
       } finally {
         setIsPhotoProcessing(false);
       }
