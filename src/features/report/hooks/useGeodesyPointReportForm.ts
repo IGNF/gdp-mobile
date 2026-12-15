@@ -13,6 +13,7 @@ import {
 } from '@/features/report/utils/geodesyReportTheme';
 import { validateThemeAttributeValue } from '@/features/report/utils/communityReportTheme';
 import { compressPhotoFile } from '@/features/report/utils/compressPhoto';
+import { validatePhotoFormat } from '@/features/report/utils/validatePhotoFormat';
 import { validatePhotoLandscape } from '@/features/report/utils/validatePhotoLandscape';
 import { useLatestRef } from '@/shared/hooks/useLatestRef';
 
@@ -138,6 +139,14 @@ export function useGeodesyPointReportForm(options: UseGeodesyPointReportFormOpti
 
     void (async () => {
       try {
+        const formatResult = await validatePhotoFormat(file);
+        if (!formatResult.valid) {
+          if (role === 'photo1') {
+            setErrors((currentErrors) => ({ ...currentErrors, photo1: formatResult.message }));
+          }
+          return;
+        }
+
         const landscapeResult = await validatePhotoLandscape(file);
         if (!landscapeResult.valid) {
           if (role === 'photo1') {
