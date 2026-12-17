@@ -401,7 +401,7 @@ export function useReportMapLayers({
         },
         {
           layerFilter: (layer) => layer.getVisible(),
-          hitTolerance: 8,
+          hitTolerance: 8.8,
         },
       );
 

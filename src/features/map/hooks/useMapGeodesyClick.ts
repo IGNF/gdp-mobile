@@ -1,5 +1,6 @@
 import type { BuildGeodesyPointDisplayOptions, GeodesyPointReportContext } from '@ign/gdp-tools';
 import { useGeodesyMapClick } from '@ign/gdp-tools/react';
+import type { UseGeodesyMapClickOptions } from '@ign/gdp-tools/react';
 import type { Coordinate } from 'ol/coordinate';
 import type Map from 'ol/Map';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
@@ -8,6 +9,17 @@ import { resolvePointFicheVariant } from '@/features/map/components/MapBottomShe
 import type { GeodesyPointDisplay } from '@/features/map/utils/geodesyReportContext';
 import { GDP_GEODESY_POINT_DISPLAY_OPTIONS } from '@/features/map/utils/geodesyReportContext';
 import { trackPointFicheOpen } from '@/infra/analytics/matomo';
+
+/**
+ * Zone cliquable autour des points géodésiques (WFS / annexes) : défaut gdp-tools (5 px) + 10 %.
+ * Constante de module : `query` fait partie des dépendances de l'effet de `useGeodesyMapClick`.
+ */
+const GEODESY_CLICK_HIT_TOLERANCE_PX = 5.5;
+
+const GEODESY_CLICK_QUERY_OPTIONS: UseGeodesyMapClickOptions['query'] = {
+  wfs: { hitTolerance: GEODESY_CLICK_HIT_TOLERANCE_PX },
+  annex: { hitTolerance: GEODESY_CLICK_HIT_TOLERANCE_PX },
+};
 
 export type MapGeodesyClickAction = {
   kind: 'geodesy';
@@ -29,6 +41,7 @@ export function useMapGeodesyClick(map: Map | null, options: UseMapGeodesyClickO
     attributeCatalog,
     externalUrlSource: GDP_GEODESY_POINT_DISPLAY_OPTIONS.externalUrlSource,
     pictoUrlMaps,
+    query: GEODESY_CLICK_QUERY_OPTIONS,
   });
 
   const pendingAction = useMemo<MapGeodesyClickAction | null>(() => {
