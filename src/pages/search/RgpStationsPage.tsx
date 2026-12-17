@@ -5,6 +5,11 @@ import { RgpStationsList } from '@/features/map/components/RgpStationsList';
 import { useNearestRgpStations } from '@/features/map/hooks/useNearestRgpStations';
 import { useMapOutletContext } from '@/pages/map/mapOutletContext';
 import { PageHeader } from '@/shared/ui/PageHeader';
+import {
+  PullToRefreshIndicator,
+  pullToRefreshContainerClassName,
+  usePullToRefresh,
+} from '@/shared/ui/PullToRefresh';
 import { joinCSSClassNames } from '@/shared/utils/join';
 import layout from '@/shared/styles/tabPage.module.css';
 
@@ -19,6 +24,11 @@ export function RgpStationsPage() {
     error,
     reloadFromServer,
   } = useNearestRgpStations({ map, isMapReady });
+  const { containerRef: mainRef, state: pullState } = usePullToRefresh<HTMLElement>({
+    onRefresh: reloadFromServer,
+    isRefreshing: isReloading,
+    disabled: isLoading,
+  });
 
   return (
     <div className={joinCSSClassNames(layout.page, layout.pageOverlay)}>
@@ -30,7 +40,11 @@ export function RgpStationsPage() {
         onBack={() => navigate('/map/search')}
       />
 
-      <main className={layout.main}>
+      <main
+        ref={mainRef}
+        className={joinCSSClassNames(layout.main, pullToRefreshContainerClassName)}
+      >
+        <PullToRefreshIndicator state={pullState} />
         <RgpStationsList
           stations={stations}
           isLoading={isLoading}

@@ -1,0 +1,74 @@
+/* Conteneur qui défile : repère de l'indicateur (positionné en absolu, donc hors du flux et
+   hors du `gap` des listes) ; `overscroll-behavior-y` coupe l'effet de bord natif de la
+   WebView, qui ferait doublon avec l'indicateur. */
+.container {
+  position: relative;
+  overscroll-behavior-y: contain;
+}
+
+/* Caché au-dessus du conteneur (rogné par son `overflow`), il descend avec le doigt. */
+.indicator {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-bg-surface);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+  pointer-events: none;
+}
+
+/* Retour en place (relâché ou fin d'actualisation) : animé, contrairement au suivi du doigt. */
+.settling {
+  transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-text-secondary);
+}
+
+.icon path {
+  fill: currentColor;
+}
+
+/* Seuil atteint : relâcher actualisera. */
+.armed {
+  color: var(--color-primary);
+}
+
+.spinning {
+  color: var(--color-primary);
+  animation: pull-to-refresh-spin 0.8s linear infinite;
+}
+
+@keyframes pull-to-refresh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settling {
+    transition: none;
+  }
+
+  .spinning {
+    animation-duration: 2s;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
