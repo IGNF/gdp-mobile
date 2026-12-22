@@ -1,18 +1,18 @@
 | Name                           | License type | Link                                                                               | Installed version | Author                                         |
 | :----------------------------- | :----------- | :--------------------------------------------------------------------------------- | :---------------- | :--------------------------------------------- |
 | @capacitor/android             | MIT          | https://github.com/ionic-team/capacitor.git                                        | 8.7.1             | Ionic Team <hi@ionic.io> (https://ionic.io)    |
-| @capacitor/app                 | MIT          | https://github.com/ionic-team/capacitor-plugins.git                                | 8.1.2             | Ionic <hi@ionicframework.com>                  |
-| @capacitor/browser             | MIT          | https://github.com/ionic-team/capacitor-plugins.git                                | 8.0.5             | Ionic <hi@ionicframework.com>                  |
+| @capacitor/app                 | MIT          | https://github.com/ionic-team/capacitor-plugins.git                                | 8.1.3             | Ionic <hi@ionicframework.com>                  |
+| @capacitor/browser             | MIT          | https://github.com/ionic-team/capacitor-plugins.git                                | 8.0.6             | Ionic <hi@ionicframework.com>                  |
 | @capacitor/core                | MIT          | https://github.com/ionic-team/capacitor.git                                        | 8.7.1             | Ionic Team <hi@ionic.io> (https://ionic.io)    |
-| @capacitor/device              | MIT          | https://github.com/ionic-team/capacitor-plugins.git                                | 8.0.3             | Ionic <hi@ionicframework.com>                  |
-| @capacitor/filesystem          | MIT          | https://github.com/ionic-team/capacitor-filesystem.git                             | 8.1.6             | Outsystems                                     |
-| @capacitor/geolocation         | MIT          | https://github.com/ionic-team/capacitor-geolocation.git                            | 8.2.6             | Outsystems                                     |
+| @capacitor/device              | MIT          | https://github.com/ionic-team/capacitor-plugins.git                                | 8.0.4             | Ionic <hi@ionicframework.com>                  |
+| @capacitor/filesystem          | MIT          | https://github.com/ionic-team/capacitor-filesystem.git                             | 8.1.7             | Outsystems                                     |
+| @capacitor/geolocation         | MIT          | https://github.com/ionic-team/capacitor-geolocation.git                            | 8.2.7             | Outsystems                                     |
 | @capacitor/ios                 | MIT          | https://github.com/ionic-team/capacitor.git                                        | 8.7.1             | Ionic Team <hi@ionic.io> (https://ionic.io)    |
-| @capacitor/preferences         | MIT          | https://github.com/ionic-team/capacitor-plugins.git                                | 8.0.1             | Ionic <hi@ionicframework.com>                  |
+| @capacitor/preferences         | MIT          | https://github.com/ionic-team/capacitor-plugins.git                                | 8.0.2             | Ionic <hi@ionicframework.com>                  |
 | @fontsource-variable/open-sans | OFL-1.1      | https://github.com/fontsource/font-files.git                                       | 5.3.1             | Google Inc.                                    |
 | @fontsource/fira-sans          | OFL-1.1      | https://github.com/fontsource/font-files.git                                       | 5.3.1             | Google Inc.                                    |
 | @ign/gdp-tools                 | GPLv3        | https://github.com/IGNF/gdp-tools.git                                              | 0.2.9             | IGN                                            |
-| @ign/mobile-core               | IGN          | https://github.com/IGNF/mobile-core.git                                            | 1.0.8             | IGN                                            |
+| @ign/mobile-core               | IGN          | https://github.com/IGNF/mobile-core.git                                            | 1.0.10            | IGN                                            |
 | @ign/mobile-device             | IGN          | https://github.com/IGNF/mobile-device.git                                          | 1.0.2             | IGN                                            |
 | collaboratif-client-api        | Propriétaire | ssh://git@gitlab.dockerforge.ign.fr:10022/collaboratif/collaboratif-client-api.git | 2.1.1             | mjacopucci                                     |
 | ol                             | BSD-2-Clause | https://github.com/openlayers/openlayers.git                                       | 10.11.0           |                                                |
@@ -21,5 +21,5 @@
 | react                          | MIT          | https://github.com/react/react.git                                                 | 19.3.1            |                                                |
 | react-dom                      | MIT          | https://github.com/react/react.git                                                 | 19.3.1            |                                                |
 | react-icons                    | MIT          | https://github.com/react-icons/react-icons.git                                     | 5.7.0             | Goran Gajic                                    |
-| react-router-dom               | MIT          | https://github.com/remix-run/react-router.git                                      | 7.18.7            | Remix Software <hello@remix.run>               |
+| react-router-dom               | MIT          | https://github.com/remix-run/react-router.git                                      | 7.18.8            | Remix Software <hello@remix.run>               |
 | vite-plugin-svgr               | MIT          | https://github.com/pd4d10/vite-plugin-svgr.git                                     | 5.2.0             | Rongjian Zhang                                 |
