@@ -65,9 +65,12 @@ export function ReportWizardStepMedia({ form }: ReportWizardStepMediaProps) {
         <div className={styles.photoSourceRow}>
           {CAN_TAKE_PHOTO ? (
             <label className={styles.photoSourceButton}>
+              {/* `image/*` obligatoire : sous Android, Capacitor n'ouvre l'appareil photo que si
+                  `accept` contient exactement `image/*` (sinon c'est la galerie qui s'ouvre).
+                  Le JPEG reste garanti par validatePhotoFormat (signature du fichier). */}
               <input
                 type="file"
-                accept={PHOTO_ACCEPT}
+                accept="image/*"
                 capture="environment"
                 className={styles.photoInput}
                 onChange={handlePhotoChange}
